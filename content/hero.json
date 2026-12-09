@@ -1,0 +1,26 @@
+{
+  "eyebrow": "Websites for small businesses",
+  "headingLine1": "You run a great local business.",
+  "headingLine2": "Let's give it a website to match.",
+  "subheading": "Clean, quick, phone-friendly websites and web apps for small businesses. No templates, no surprises.",
+  "primaryButton": "Start your project",
+  "secondaryButton": "See my work",
+  "stepsCardTitle": "Online in 5 steps",
+  "introCardTitle": "Hi, I'm Ankit",
+  "introCardText": "One local person, from first hello to launch day.",
+  "avatar": "/images/memoji-thumbs.png",
+  "checklist": [
+    "Works on phones",
+    "Clear, fixed price",
+    "Local support",
+    "Yours to keep"
+  ],
+  "sceneImage": "/images/hero/covehead-lighhouse.jpg",
+  "sceneImageMobile": "/images/hero/covehead-lighhouse.jpg",
+  "floatingIcons": [
+    "/images/pencil.webp",
+    "/images/rocket.webp",
+    "/images/browser.webp",
+    "/images/bubble.webp"
+  ]
+}

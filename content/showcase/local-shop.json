@@ -1,0 +1,19 @@
+{
+  "title": "Local Shop",
+  "type": "Website concept",
+  "status": "Coming soon",
+  "summary": "A friendly site for an Island shop, with opening hours, what's in stock, directions and an easy way to get in touch.",
+  "cover": "",
+  "screenshots": [],
+  "mobileScreenshot": "",
+  "liveUrl": "",
+  "demoUrl": "",
+  "tags": [
+    "Retail",
+    "Local"
+  ],
+  "featured": false,
+  "order": 3,
+  "hasPage": false,
+  "details": []
+}
