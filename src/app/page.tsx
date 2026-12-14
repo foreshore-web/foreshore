@@ -7,38 +7,40 @@ import About from "@/components/site/About";
 import Faq from "@/components/site/Faq";
 import Contact from "@/components/site/Contact";
 import Footer from "@/components/site/Footer";
-import Reveal from "@/components/site/Reveal";
-import { BandWaveTop, BandWaveBottom, CtaWaveTop } from "@/components/site/Waves";
 
 export default function Home() {
   return (
     <>
-      <Reveal />
       <Header />
 
       <main id="main">
         <Hero />
         <div className="wrap">
           <Work />
-          <div className="band">
-            <BandWaveTop />
+        </div>
+        <div className="band">
+          <div className="wrap">
             <Pricing />
-            <BandWaveBottom />
           </div>
+        </div>
+        <div className="wrap">
           <Process />
-          <About />
+        </div>
+        <div className="band">
+          <div className="wrap">
+            <About />
+          </div>
+        </div>
+        <div className="wrap">
           <Faq />
         </div>
       </main>
 
-      {/* The CTA band is itself constrained to the 1280px column, as on the source. */}
-      <div className="wrap">
-        <div className="cta-band">
-          <CtaWaveTop />
-          <div className="blob blob-4" aria-hidden="true" />
+      <div className="cta-band">
+        <div className="wrap">
           <Contact />
-          <Footer />
         </div>
+        <Footer />
       </div>
     </>
   );

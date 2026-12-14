@@ -7,7 +7,7 @@ export function Nav({ ghost = false }: { ghost?: boolean }) {
   const site = getSite();
   return (
     <nav
-      className={`nav pad${ghost ? " nav-ghost" : " load l1"}`}
+      className={`nav pad${ghost ? " nav-ghost" : ""}`}
       aria-label={ghost ? undefined : "Main"}
       aria-hidden={ghost || undefined}
       inert={ghost || undefined}
@@ -23,11 +23,8 @@ export function Nav({ ghost = false }: { ghost?: boolean }) {
           </Link>
         ))}
       </div>
-      <Link href="/#contact" className="btn btn-ink btn-sm">
-        {site.mainButton}{" "}
-        <span className="arr" aria-hidden="true">
-          →
-        </span>
+      <Link href="/#contact" className="btn btn-accent btn-sm">
+        {site.mainButton}
       </Link>
       <MobileMenu links={site.navLinks} buttonLabel={site.mainButton} />
     </nav>

@@ -47,7 +47,6 @@ All prices are in Canadian dollars (CAD). Applicable taxes are extra.
 
 | Package | Description | Starting Price |
 |---|---|---:|
-| Get You Online | Basic starter website | $199 |
 | One-Page Website | Complete single-page website | $499 |
 | Business Website | 4–5 page professional website | $999 |
 | Booking or Online Store | Custom booking or e-commerce website | $1,499+ |

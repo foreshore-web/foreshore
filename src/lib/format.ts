@@ -31,7 +31,7 @@ export type Project = {
   summary: string;
   cover: string;
   screenshots: string[];
-  /** Tall phone screenshot shown in the phone mockup on the featured project. */
+  /** Tall phone screenshot shown beside the featured project. */
   mobileScreenshot: string;
   liveUrl: string;
   demoUrl: string;

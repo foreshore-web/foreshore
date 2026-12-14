@@ -1,7 +1,7 @@
 {
   "title": "Privacy policy",
-  "lastUpdated": "November 2026",
-  "intro": "Foreshore Studio (\"I\", \"me\") is a small web design business in Charlottetown, Prince Edward Island, Canada. This policy explains what personal information I collect through this website and how I handle it, in line with Canada's Personal Information Protection and Electronic Documents Act (PIPEDA).",
+  "lastUpdated": "December 2026",
+  "intro": "This website is run by {owner} (\"I\", \"me\"), a web designer in Charlottetown, Prince Edward Island, Canada. This policy explains what personal information I collect through this website and how I handle it, in line with Canada's Personal Information Protection and Electronic Documents Act (PIPEDA).",
   "sections": [
     {
       "heading": "What I collect",
@@ -21,11 +21,11 @@
     },
     {
       "heading": "Your choices",
-      "text": "You can ask to see the information I hold about you, ask me to correct it or ask me to delete it. Just email me and I'll respond within 30 days. If you're not satisfied with my response, you can contact the Office of the Privacy Commissioner of Canada."
+      "text": "You can ask to see the information I hold about you, ask me to correct it or ask me to delete it. Just send me a message through the contact form and I'll respond within 30 days. If you're not satisfied with my response, you can contact the Office of the Privacy Commissioner of Canada."
     },
     {
       "heading": "Contact",
-      "text": "Questions about privacy? Get in touch using the contact form or the email address on this website."
+      "text": "{owner} is responsible for looking after personal information collected through this website. If you have a question or complaint about privacy, get in touch using the contact form."
     }
   ]
 }

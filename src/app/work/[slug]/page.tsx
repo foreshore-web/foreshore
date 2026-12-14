@@ -8,9 +8,8 @@ import { getProjects, getSite, getWork, img } from "@/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
 
-/* Every page here is built ahead of time, so letting it wait for its address costs
-   nothing and keeps a real "not found" response for addresses that don't exist. */
-export const instant = false;
+/* Every page here is built ahead of time. Any other address is "not found". */
+export const dynamicParams = false;
 
 /* One page per showcase project that has "Has its own page" ticked. */
 export function generateStaticParams() {
@@ -39,15 +38,13 @@ export default async function ProjectPage({ params }: Props) {
         <Link className="more page-back" href="/work">
           ← {work.projectBackLink}
         </Link>
-        <span className="pill pill-offer page-pill">
-          {[project.type, project.status].filter(Boolean).join(" · ")}
-        </span>
+        <p className="page-meta">{[project.type, project.status].filter(Boolean).join(" · ")}</p>
         <h2>{project.title}</h2>
         <p className="page-lead muted">{project.summary}</p>
         {(project.liveUrl || project.demoUrl) && (
           <div className="page-actions">
             {project.liveUrl && (
-              <a className="btn btn-ink" href={project.liveUrl} target="_blank" rel="noopener">
+              <a className="btn btn-accent" href={project.liveUrl} target="_blank" rel="noopener">
                 {work.liveButton}
               </a>
             )}
@@ -69,12 +66,12 @@ export default async function ProjectPage({ params }: Props) {
         <div className="page-body">
           <Sections sections={project.details} />
           <Gallery images={project.screenshots} heading={work.screenshotsHeading} />
-          {project.tags.length > 0 && <p className="page-small muted">{project.tags.join(" · ")}</p>}
+          {project.tags.length > 0 && <p className="page-small muted">{project.tags.join("\u00a0· ")}</p>}
         </div>
 
         <div className="page-cta">
           <h3>{work.projectCtaHeading}</h3>
-          <Link className="btn btn-ink" href="/#contact">
+          <Link className="btn btn-accent" href="/#contact">
             {work.projectCtaButton}
           </Link>
         </div>

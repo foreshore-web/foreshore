@@ -1,4 +1,5 @@
-import { getContact, getPackages, getSite } from "@/lib/content";
+import EnquiryForm from "./EnquiryForm";
+import { getContact, getPackages, getSite, getSiteUrl } from "@/lib/content";
 
 /*
  * The enquiry form sends through Web3Forms (web3forms.com, free) once an
@@ -12,53 +13,46 @@ export default function Contact() {
 
   return (
     <section id="contact" className="cta pad" aria-labelledby="contact-heading">
-      <h2 id="contact-heading" data-reveal="">
-        {contact.heading}
-      </h2>
-      <p className="s1" data-reveal="">
-        {contact.intro}
-      </p>
+      <div className="cta-copy">
+        <h2 id="contact-heading">{contact.heading}</h2>
+        <p>{contact.intro}</p>
+        {site.email && (
+          <p className="cta-note">
+            {contact.emailPrompt} <a href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+        )}
+      </div>
 
-      <div className="s2" data-reveal="">
-        <form
-          id="enquiry"
-          className="enquiry"
+      <div>
+        <EnquiryForm
           action={key ? "https://api.web3forms.com/submit" : undefined}
-          method="post"
+          buttonText={contact.buttonText}
+          sendingText={contact.sendingText}
+          errorText={contact.errorText}
         >
           <input type="hidden" name="access_key" value={key} />
           <input type="hidden" name="subject" value={contact.emailSubject} />
           <input type="hidden" name="from_name" value={site.studioName} />
+          <input type="hidden" name="redirect" value={new URL("/thank-you", getSiteUrl()).href} />
 
           <div className="field-row">
             <label className="field" htmlFor="enq-name">
               <span>
-                {contact.nameLabel} <span aria-hidden="true">*</span>
+                {contact.nameLabel}&nbsp;<span aria-hidden="true">*</span>
               </span>
               <input id="enq-name" autoComplete="name" required name="name" />
             </label>
             <label className="field" htmlFor="enq-email">
               <span>
-                {contact.emailLabel} <span aria-hidden="true">*</span>
+                {contact.emailLabel}&nbsp;<span aria-hidden="true">*</span>
               </span>
               <input id="enq-email" type="email" autoComplete="email" required name="email" />
             </label>
           </div>
 
-          <div className="field-row">
-            <label className="field" htmlFor="enq-phone">
-              <span>{contact.phoneLabel}</span>
-              <input id="enq-phone" type="tel" autoComplete="tel" name="phone" />
-            </label>
-            <label className="field" htmlFor="enq-business">
-              <span>{contact.businessLabel}</span>
-              <input id="enq-business" autoComplete="organization" name="business" />
-            </label>
-          </div>
-
           <fieldset className="field">
             <legend>
-              {contact.projectTypeQuestion} <span aria-hidden="true">*</span>
+              {contact.projectTypeQuestion}&nbsp;<span aria-hidden="true">*</span>
             </legend>
             <div className="choice">
               {contact.projectTypeOptions.map((o) => (
@@ -85,7 +79,7 @@ export default function Contact() {
 
           <label className="field" htmlFor="enq-goal">
             <span>
-              {contact.goalQuestion} <span aria-hidden="true">*</span>
+              {contact.goalQuestion}&nbsp;<span aria-hidden="true">*</span>
             </span>
             <textarea
               id="enq-goal"
@@ -97,6 +91,20 @@ export default function Contact() {
             />
           </label>
 
+          <details className="optional">
+            <summary>{contact.optionalButton}</summary>
+            <div className="field-row">
+              <label className="field" htmlFor="enq-phone">
+                <span>{contact.phoneLabel}</span>
+                <input id="enq-phone" type="tel" autoComplete="tel" name="phone" />
+              </label>
+              <label className="field" htmlFor="enq-business">
+                <span>{contact.businessLabel}</span>
+                <input id="enq-business" autoComplete="organization" name="business" />
+              </label>
+            </div>
+          </details>
+
           {/* Spam trap: hidden from people, bots tick it. */}
           <label className="hp" aria-hidden="true">
             Leave this empty <input type="checkbox" tabIndex={-1} name="botcheck" />
@@ -105,18 +113,9 @@ export default function Contact() {
           <p className="form-privacy muted">
             {contact.privacyText} <a href="/privacy">{contact.privacyLinkText}</a>
           </p>
-
-          <button type="submit" className="btn btn-ink" disabled={!key}>
-            {contact.buttonText}
-          </button>
-        </form>
+        </EnquiryForm>
       </div>
 
-      {site.email && (
-        <p className="cta-note">
-          {contact.emailPrompt} <a href={`mailto:${site.email}`}>{site.email}</a>
-        </p>
-      )}
     </section>
   );
 }

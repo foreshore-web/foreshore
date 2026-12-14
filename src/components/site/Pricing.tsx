@@ -1,19 +1,27 @@
 import Link from "next/link";
 import { getPackages, getPricing } from "@/lib/content";
 
+function Ticks({ items }: { items: string[] }) {
+  if (items.length === 0) return null;
+  return (
+    <ul className="tick-list">
+      {items.map((f) => (
+        <li key={f}>{f}</li>
+      ))}
+    </ul>
+  );
+}
+
+/* Each package and care plan is a card that opens to show what's included. */
 export default function Pricing() {
   const pricing = getPricing();
   const packages = getPackages();
   return (
     <section id="pricing" className="pricing pad">
-      <div className="pricing-intro" data-reveal="">
+      <div className="pricing-intro">
         <h2>{pricing.heading}</h2>
         <p className="muted">{pricing.intro}</p>
-        <Link
-          href="/#contact"
-          className="btn btn-ink"
-          style={{ alignSelf: "flex-start", marginTop: 8 }}
-        >
+        <Link href="/#contact" className="btn btn-accent">
           {pricing.buttonText}
         </Link>
         {pricing.notes.map((n) => (
@@ -23,55 +31,54 @@ export default function Pricing() {
         ))}
       </div>
 
-      <div className="pricing-list s2" data-reveal="">
+      <div className="pricing-list">
         {packages.map((p) => (
-          <Link className="row svc-row" href={`/packages/${p.slug}`} key={p.slug}>
-            <div>
-              <div className="row-name">
-                {p.name}
-                {p.mostPopular && <span className="pill pill-offer row-pill">{pricing.popularLabel}</span>}
+          <details className={`price-card${p.mostPopular ? " is-popular" : ""}`} key={p.slug}>
+            <summary>
+              <div>
+                <h3>{p.name}</h3>
+                <p className="price-meta muted">
+                  {p.timeline}
+                  {p.mostPopular && <span className="price-popular">{pricing.popularLabel}</span>}
+                </p>
               </div>
-              <div className="row-note muted">{p.description}</div>
-              {p.features.length > 0 && (
-                <ul className="row-features muted">
-                  {p.features.map((f) => (
-                    <li key={f}>{f}</li>
-                  ))}
-                </ul>
+              <span className="price">{p.price}</span>
+            </summary>
+            <div className="price-body">
+              <p className="muted">{p.description}</p>
+              <Ticks items={p.features} />
+              {pricing.detailsLink && (
+                <Link className="more" href={`/packages/${p.slug}`}>
+                  {pricing.detailsLink}
+                  <span className="sr-only">: {p.name}</span>
+                </Link>
               )}
-              {p.timeline && <div className="row-time">{p.timeline}</div>}
             </div>
-            <div className="row-price">
-              {p.price}
-              <span className="arr" aria-hidden="true">
-                {" "}
-                →
-              </span>
-            </div>
-          </Link>
+          </details>
         ))}
 
-        {pricing.carePlans.length > 0 && (
-          <h3 className="care-heading">{pricing.carePlansHeading}</h3>
+        {pricing.basicNote && (
+          <p className="basic-note muted">
+            {pricing.basicNote} <Link href="/#contact">{pricing.basicNoteLink}</Link>
+          </p>
         )}
+
+        {pricing.carePlans.length > 0 && <h3 className="care-heading">{pricing.carePlansHeading}</h3>}
         {pricing.carePlans.map((c) => (
-          <div className="row" key={c.name}>
-            <div>
-              <div className="row-name">{c.name}</div>
-              <div className="row-note muted">{c.description}</div>
-              {c.features.length > 0 && (
-                <ul className="row-features muted">
-                  {c.features.map((f) => (
-                    <li key={f}>{f}</li>
-                  ))}
-                </ul>
-              )}
+          <details className="price-card" key={c.name}>
+            <summary>
+              <div>
+                <h4>{c.name}</h4>
+                <p className="price-meta muted">
+                  {c.priceYearly} {c.priceMonthly}
+                </p>
+              </div>
+            </summary>
+            <div className="price-body">
+              <p className="muted">{c.description}</p>
+              <Ticks items={c.features} />
             </div>
-            <div className="row-price">
-              {c.priceYearly}
-              {c.priceMonthly && <span className="row-price-alt muted">{c.priceMonthly}</span>}
-            </div>
-          </div>
+          </details>
         ))}
       </div>
     </section>

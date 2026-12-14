@@ -1,4 +1,7 @@
-/* The studio logo: a browser window with an "F" inside. Colours follow the theme. */
+import { getSite } from "@/lib/content";
+import { markPath } from "@/lib/mark";
+
+/* The logo: a browser window with the first letter of the business name inside. */
 export default function BrandMark({ size = 28 }: { size?: number }) {
   return (
     <svg
@@ -16,11 +19,14 @@ export default function BrandMark({ size = 28 }: { size?: number }) {
         <circle cx="28" cy="21" r="3.2" />
         <circle cx="36" cy="21" r="3.2" />
       </g>
-      <g stroke="#455230" strokeWidth="11.5" strokeLinecap="round">
-        <line x1="40" y1="41" x2="40" y2="67" />
-        <line x1="40" y1="41" x2="60" y2="41" />
-        <line x1="40" y1="54" x2="55" y2="54" />
-      </g>
+      <path
+        d={markPath(getSite().studioName)}
+        fill="none"
+        stroke="#455230"
+        strokeWidth="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

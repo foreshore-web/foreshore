@@ -1,11 +1,11 @@
 {
   "title": "Terms of use",
-  "lastUpdated": "November 2026",
-  "intro": "These terms cover your use of the Foreshore Studio website. Each client project also has its own written quote and agreement, which take priority over these terms.",
+  "lastUpdated": "December 2026",
+  "intro": "These terms cover your use of the {business} website. Each client project also has its own written quote and agreement, which take priority over these terms.",
   "sections": [
     {
       "heading": "About this website",
-      "text": "This website is run by Foreshore Studio, a web design business based in Charlottetown, Prince Edward Island, Canada. It's here to describe my services and let you get in touch."
+      "text": "This website is run by {owner}, a web designer based in Charlottetown, Prince Edward Island, Canada. It's here to describe my services and let you get in touch."
     },
     {
       "heading": "Prices and quotes",
@@ -17,7 +17,7 @@
     },
     {
       "heading": "Content and ownership",
-      "text": "The text, design and images on this website belong to Foreshore Studio unless stated otherwise. Please don't copy them without permission. Once a client project is paid in full, the client owns their finished website as set out in their agreement."
+      "text": "The text, design and images on this website belong to {owner} unless stated otherwise. Please don't copy them without permission. Once a client project is paid in full, the client owns their finished website as set out in their agreement."
     },
     {
       "heading": "No guarantees",

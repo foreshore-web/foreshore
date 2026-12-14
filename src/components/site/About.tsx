@@ -4,7 +4,7 @@ export default function About() {
   const about = getAbout();
   return (
     <section id="about" className="about pad">
-      <div className="about-person" data-reveal="">
+      <div className="about-person">
         {about.portrait && (
           <div className="portrait">
             {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -5,6 +5,7 @@
   "emailLabel": "Email",
   "phoneLabel": "Phone",
   "businessLabel": "Business name",
+  "optionalButton": "Add phone or business name",
   "projectTypeQuestion": "Is this a new website or a refresh?",
   "projectTypeOptions": ["New website", "Refresh my current site"],
   "packageQuestion": "Which package are you interested in?",
@@ -15,7 +16,9 @@
   "privacyText": "Your details are only used to reply to your enquiry.",
   "privacyLinkText": "Privacy policy",
   "buttonText": "Send my enquiry",
+  "sendingText": "Sending...",
+  "errorText": "Sorry, that didn't send. Please check your connection and try again.",
   "emailPrompt": "Prefer email?",
   "formAccessKey": "d1ebe649-0f68-4c4b-a5ae-4545f4b79291",
-  "emailSubject": "New enquiry from the Foreshore Studio website"
+  "emailSubject": "New enquiry from the {business} website"
 }

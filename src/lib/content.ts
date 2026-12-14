@@ -20,6 +20,25 @@ const CONTENT_DIR = path.join(process.cwd(), "content");
  * where it expects a list.
  */
 function read<T>(file: string): Partial<T> {
+  return fillNames(readRaw<T>(file));
+}
+
+/*
+ * Anywhere in the content, {business} and {owner} turn into the names set in
+ * site.json, so a new business name only has to be typed once.
+ */
+function fillNames<T>(value: T): T {
+  const { studioName = "", ownerName = "" } = readRaw<Site>("site.json");
+  const fill = (v: unknown): unknown => {
+    if (typeof v === "string") return v.replaceAll("{business}", studioName).replaceAll("{owner}", ownerName);
+    if (Array.isArray(v)) return v.map(fill);
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x)]));
+    return v;
+  };
+  return fill(value) as T;
+}
+
+function readRaw<T>(file: string): Partial<T> {
   let raw: string;
   try {
     raw = fs.readFileSync(path.join(CONTENT_DIR, file), "utf8");
@@ -59,12 +78,14 @@ export type Site = {
   province: string;
   provinceShort: string;
   country: string;
+  /** The live web address, used for the sitemap and shared links. */
+  siteUrl: string;
   email?: string;
   phone?: string;
   mainButton: string;
   navLinks: Link[];
   footerLinks: Link[];
-  seo: { title: string; description: string };
+  seo: { title: string; description: string; shareImage: string };
 };
 
 export type SocialPlatform =
@@ -139,6 +160,11 @@ export type Pricing = {
   intro: string;
   buttonText: string;
   popularLabel: string;
+  /** Link inside an opened package card, to the package's own page. */
+  detailsLink: string;
+  /** Shown under the packages, for people who need less than any of them. */
+  basicNote: string;
+  basicNoteLink: string;
   carePlansHeading: string;
   carePlans: CarePlan[];
   notes: string[];
@@ -161,6 +187,8 @@ export type Contact = {
   emailLabel: string;
   phoneLabel: string;
   businessLabel: string;
+  /** Opens the phone and business name boxes, which start hidden. */
+  optionalButton: string;
   projectTypeQuestion: string;
   projectTypeOptions: string[];
   packageQuestion: string;
@@ -171,10 +199,14 @@ export type Contact = {
   privacyText: string;
   privacyLinkText: string;
   buttonText: string;
+  sendingText: string;
+  errorText: string;
   emailPrompt: string;
   formAccessKey: string;
   emailSubject: string;
 };
+
+export type ThankYou = { heading: string; text: string; workButton: string; homeButton: string };
 
 export type Legal = {
   title: string;
@@ -198,10 +230,11 @@ const SITE_DEFAULTS: Site = {
   province: "",
   provinceShort: "",
   country: "",
+  siteUrl: "",
   mainButton: "",
   navLinks: [],
   footerLinks: [],
-  seo: { title: "", description: "" },
+  seo: { title: "", description: "", shareImage: "" },
 };
 
 export const getSite = (): Site => {
@@ -213,6 +246,13 @@ export const getSite = (): Site => {
     seo: withDefaults(SITE_DEFAULTS.seo, d.seo ?? {}),
   };
 };
+
+/** The live web address. Accepts "example.com" without the https:// part. */
+export function getSiteUrl(): URL {
+  const address = getSite().siteUrl.trim();
+  const url = /^https?:\/\//i.test(address) ? address : `https://${address}`;
+  return new URL(URL.canParse(url) ? url : "http://localhost:3000");
+}
 
 export const getFooter = (): Footer => ({ socials: list(read<Footer>("footer.json").socials) });
 
@@ -267,6 +307,9 @@ const PRICING_DEFAULTS: Pricing = {
   intro: "",
   buttonText: "",
   popularLabel: "",
+  detailsLink: "",
+  basicNote: "",
+  basicNoteLink: "",
   carePlansHeading: "",
   carePlans: [],
   notes: [],
@@ -288,7 +331,10 @@ export const getPricing = (): Pricing => {
 };
 
 export const getProcess = (): Process => {
-  const d = withDefaults<Process>({ heading: "", steps: [], note: "" }, read<Process>("process.json"));
+  const d = withDefaults<Process>(
+    { heading: "", steps: [], note: "" },
+    read<Process>("process.json"),
+  );
   return {
     ...d,
     steps: list(d.steps).map((st) => ({
@@ -320,6 +366,7 @@ const CONTACT_DEFAULTS: Contact = {
   emailLabel: "",
   phoneLabel: "",
   businessLabel: "",
+  optionalButton: "",
   projectTypeQuestion: "",
   projectTypeOptions: [],
   packageQuestion: "",
@@ -330,6 +377,8 @@ const CONTACT_DEFAULTS: Contact = {
   privacyText: "",
   privacyLinkText: "",
   buttonText: "",
+  sendingText: "",
+  errorText: "",
   emailPrompt: "",
   formAccessKey: "",
   emailSubject: "",
@@ -339,6 +388,12 @@ export const getContact = (): Contact => {
   const d = withDefaults(CONTACT_DEFAULTS, read<Contact>("contact.json"));
   return { ...d, projectTypeOptions: list(d.projectTypeOptions) };
 };
+
+export const getThankYou = (): ThankYou =>
+  withDefaults<ThankYou>(
+    { heading: "", text: "", workButton: "", homeButton: "" },
+    read<ThankYou>("thank-you.json"),
+  );
 
 export const getPackagePage = (): PackagePage =>
   withDefaults<PackagePage>(

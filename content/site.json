@@ -1,10 +1,11 @@
 {
-  "studioName": "Foreshore Studio",
-  "ownerName": "Ankit",
+  "studioName": "Ankit Luthra",
+  "ownerName": "Ankit Luthra",
   "city": "Charlottetown",
   "province": "Prince Edward Island",
   "provinceShort": "PE",
   "country": "Canada",
+  "siteUrl": "https://foreshore-ruby.vercel.app",
   "mainButton": "Start your project",
   "navLinks": [
     {
@@ -51,7 +52,8 @@
     }
   ],
   "seo": {
-    "title": "Web Design for Small Businesses | Foreshore Studio",
-    "description": "Friendly, fixed-price websites for small businesses. Build to represent your brand!"
+    "title": "Web Design for Small Businesses | {business}",
+    "description": "Fixed-price websites for small businesses, designed and built in Charlottetown, Prince Edward Island.",
+    "shareImage": "/images/share.jpg"
   }
 }

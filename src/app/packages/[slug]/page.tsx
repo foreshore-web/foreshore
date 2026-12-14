@@ -8,9 +8,8 @@ import { getPackagePage, getPackages, getPricing, getSite, paragraphs } from "@/
 
 type Props = { params: Promise<{ slug: string }> };
 
-/* Every page here is built ahead of time, so letting it wait for its address costs
-   nothing and keeps a real "not found" response for addresses that don't exist. */
-export const instant = false;
+/* Every page here is built ahead of time. Any other address is "not found". */
+export const dynamicParams = false;
 
 /* One page per package file in content/packages. */
 export function generateStaticParams() {
@@ -37,11 +36,9 @@ export default async function PackagePage({ params }: Props) {
         <Link className="more page-back" href="/#pricing">
           ← {text.backLink}
         </Link>
-        <div className="page-pills">
-          <span className="pill pill-offer">{pkg.price}</span>
-          {pkg.timeline && <span className="pill pill-concept">{pkg.timeline}</span>}
-          {pkg.mostPopular && <span className="pill pill-concept">{popularLabel}</span>}
-        </div>
+        <p className="page-meta">
+          {[pkg.price, pkg.timeline, pkg.mostPopular && popularLabel].filter(Boolean).join(" · ")}
+        </p>
         <h2>{pkg.name}</h2>
         {paragraphs(pkg.pageIntro || pkg.description).map((p) => (
           <p className="page-lead muted" key={p}>
@@ -49,7 +46,7 @@ export default async function PackagePage({ params }: Props) {
           </p>
         ))}
         <div className="page-actions">
-          <Link className="btn btn-ink" href="/#contact">
+          <Link className="btn btn-accent" href="/#contact">
             {text.buttonText}
           </Link>
         </div>
@@ -84,7 +81,7 @@ export default async function PackagePage({ params }: Props) {
 
         <div className="page-cta">
           <h3>{pkg.name}: {pkg.price}</h3>
-          <Link className="btn btn-ink" href="/#contact">
+          <Link className="btn btn-accent" href="/#contact">
             {text.buttonText}
           </Link>
         </div>

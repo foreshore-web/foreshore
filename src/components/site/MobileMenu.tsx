@@ -65,7 +65,7 @@ export default function MobileMenu({
             {l.label}
           </Link>
         ))}
-        <Link href="/#contact" className="btn btn-ink" onClick={close}>
+        <Link href="/#contact" className="btn btn-accent" onClick={close}>
           {buttonLabel}
         </Link>
       </div>

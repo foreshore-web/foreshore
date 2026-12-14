@@ -2,7 +2,7 @@
   "eyebrow": "Websites for small businesses",
   "headingLine1": "You run a great local business.",
   "headingLine2": "Let's give it a website to match.",
-  "subheading": "Clean, quick, phone-friendly websites and web apps for small businesses. No templates, no surprises.",
+  "subheading": "Clean, quick, phone-friendly websites and web apps for small businesses.\nFixed prices, no surprises.",
   "primaryButton": "Start your project",
   "secondaryButton": "See my work",
   "stepsCardTitle": "Online in 5 steps",
@@ -15,8 +15,8 @@
     "Local support",
     "Yours to keep"
   ],
-  "sceneImage": "/images/hero/covehead-lighhouse.jpg",
-  "sceneImageMobile": "/images/hero/covehead-lighhouse.jpg",
+  "sceneImage": "/images/hero/covehead-lighthouse.webp",
+  "sceneImageMobile": "/images/hero/covehead-lighthouse.webp",
   "floatingIcons": [
     "/images/pencil.webp",
     "/images/rocket.webp",

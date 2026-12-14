@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { getSite } from "@/lib/content";
+import RepeatHashScroll from "@/components/site/RepeatHashScroll";
+import { getSite, getSiteUrl } from "@/lib/content";
 
-/* Self-hosted font files (Inter, Sora and Anton, all free open-source fonts). */
+/* Self-hosted font files (Inter, Bricolage Grotesque and Anton, all free open-source fonts). */
 const inter = localFont({
   src: [
     { path: "../fonts/inter-latin.woff2", weight: "400 600", style: "normal" },
@@ -14,16 +15,17 @@ const inter = localFont({
   fallback: ["system-ui", "sans-serif"],
 });
 
-const sora = localFont({
+const bricolage = localFont({
   src: [
-    { path: "../fonts/sora-latin.woff2", weight: "500 800", style: "normal" },
-    { path: "../fonts/sora-latin-ext.woff2", weight: "500 800", style: "normal" },
+    { path: "../fonts/bricolage-latin.woff2", weight: "200 800", style: "normal" },
+    { path: "../fonts/bricolage-latin-ext.woff2", weight: "200 800", style: "normal" },
   ],
-  variable: "--font-sora",
+  variable: "--font-bricolage",
   display: "swap",
   fallback: ["system-ui", "sans-serif"],
 });
 
+/* Used by the hero headline only. */
 const anton = localFont({
   src: [
     { path: "../fonts/anton-latin.woff2", weight: "400", style: "normal" },
@@ -37,6 +39,7 @@ const anton = localFont({
 const site = getSite();
 
 export const metadata: Metadata = {
+  metadataBase: getSiteUrl(),
   title: site.seo.title,
   description: site.seo.description,
   openGraph: {
@@ -45,7 +48,9 @@ export const metadata: Metadata = {
     siteName: site.studioName,
     locale: "en_CA",
     type: "website",
+    images: site.seo.shareImage ? [site.seo.shareImage] : [],
   },
+  icons: "/icon.svg",
   twitter: { card: "summary_large_image" },
 };
 
@@ -53,12 +58,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en-CA"
-      data-skin="foreshore"
-      className={`${inter.variable} ${sora.variable} ${anton.variable} reveal-on`}
-    >
-      <body>{children}</body>
+    <html lang="en-CA" className={`${inter.variable} ${bricolage.variable} ${anton.variable}`}>
+      <body>
+        {children}
+        <RepeatHashScroll />
+      </body>
     </html>
   );
 }

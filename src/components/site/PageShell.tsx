@@ -10,10 +10,8 @@ export default function PageShell({ children }: { children: React.ReactNode }) {
         <Nav ghost />
         <div id="top">{children}</div>
       </main>
-      <div className="wrap">
-        <div className="cta-band page-foot">
-          <Footer />
-        </div>
+      <div className="cta-band">
+        <Footer />
       </div>
     </>
   );

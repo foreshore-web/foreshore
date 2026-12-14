@@ -5,14 +5,18 @@ import { getFooter, getSite } from "@/lib/content";
 
 /* Worked out when the site is built, so it updates on every new deploy. */
 async function copyrightYear() {
-  "use cache";
   return new Date().getFullYear();
 }
+
+/* Lets people type "instagram.com/name" without the https:// part. */
+const withHttps = (link: string) => (/^https?:\/\//i.test(link) ? link : `https://${link}`);
 
 export default async function Footer() {
   const site = getSite();
   /* Only entries with a link are shown; an empty list hides the icon row. */
-  const socials = (getFooter().socials ?? []).filter((s) => s.link?.trim());
+  const socials = (getFooter().socials ?? [])
+    .filter((s) => s.link?.trim())
+    .map((s) => ({ ...s, link: withHttps(s.link.trim()) }));
   const year = await copyrightYear();
   return (
     <footer className="footer pad">

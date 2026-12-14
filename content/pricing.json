@@ -1,8 +1,11 @@
 {
-  "heading": "Simple packages. Prices you can see up front.",
+  "heading": "Prices you can see up front",
   "intro": "Every package includes design, building, testing on phones and computers, and a working contact form. All prices are in Canadian dollars.",
   "buttonText": "Start your project",
   "popularLabel": "Most popular",
+  "detailsLink": "See full details",
+  "basicNote": "Just need a basic website to get online? We can start from a ready-made design and work out a price that fits.",
+  "basicNoteLink": "Get in touch",
   "carePlansHeading": "Care plans (optional)",
   "carePlans": [
     {
@@ -30,6 +33,6 @@
   ],
   "notes": [
     "A 50% deposit gets your project started. The rest is due when your site goes live.",
-    "Prices are in Canadian dollars. Applicable taxes are extra."
+    "Applicable taxes are extra."
   ]
 }

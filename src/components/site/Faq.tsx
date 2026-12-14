@@ -4,13 +4,15 @@ export default function Faq() {
   const faq = getFaq();
   return (
     <section id="faq" className="section faq pad">
-      <h2 data-reveal="">{faq.heading}</h2>
-      <div className="faq-list s2" data-reveal="">
+      <h2>{faq.heading}</h2>
+      <div className="faq-list">
         {faq.items.map((f) => (
-          <div className="faq-item" key={f.question}>
-            <h3>{f.question}</h3>
+          <details className="faq-item" key={f.question}>
+            <summary>
+              <h3>{f.question}</h3>
+            </summary>
             <p className="muted">{f.answer}</p>
-          </div>
+          </details>
         ))}
       </div>
     </section>
