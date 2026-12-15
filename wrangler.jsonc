@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "foreshore",
+  "compatibility_date": "2026-12-08",
+  // The site is a static export (next.config.ts output: "export"), so deploy the files only, no Worker code.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
