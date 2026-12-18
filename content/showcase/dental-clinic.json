@@ -1,13 +1,13 @@
 {
   "title": "Dental Clinic",
   "type": "Website concept",
-  "status": "Coming soon",
+  "status": "Demo",
   "summary": "A calm, welcoming site for a family dental clinic, with services, team bios and online appointment requests.",
-  "cover": "",
+  "cover": "/images/screenshot-2026-12-18-183222.png",
   "screenshots": [],
-  "mobileScreenshot": "",
+  "mobileScreenshot": "/images/img-0071.jpeg",
   "liveUrl": "",
-  "demoUrl": "",
+  "demoUrl": "https://dentist.foreshoreweb.workers.dev/",
   "tags": [
     "Healthcare",
     "Appointments"
