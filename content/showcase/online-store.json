@@ -1,13 +1,12 @@
 {
   "title": "V.VI.IX",
   "type": "Website",
-  "status": "Live",
+  "status": "Demo",
   "summary": "An online store for a clothing label, with easy size selection, clean product galleries and secure checkout.",
   "cover": "/images/569/569-web.png",
- "screenshots": [
+  "screenshots": [
     "/images/569/569-web.png",
-    "/images/569/569-web-2.png",
-    "/images/569/569-web-3.png"
+    "/images/569/569-web-2.png"
   ],
   "mobileScreenshot": "/images/569/569-mobile.png",
   "liveUrl": "",
