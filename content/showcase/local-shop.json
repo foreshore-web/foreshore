@@ -10,7 +10,9 @@
   "demoUrl": "https://chiropractor-ashen.vercel.app/",
   "tags": [
     "Chiropractor",
-    "Booking"
+    "Booking",
+    "Healthcare",
+    "Appointments"
   ],
   "featured": false,
   "order": 3,
