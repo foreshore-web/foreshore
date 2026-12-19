@@ -10,7 +10,8 @@
   "demoUrl": "https://dentist.foreshoreweb.workers.dev/",
   "tags": [
     "Healthcare",
-    "Appointments"
+    "Appointments",
+    "Booking"
   ],
   "featured": false,
   "order": 2,
