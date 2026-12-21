@@ -1,10 +1,10 @@
 {
   "heading": "Looking for help funding your website?",
-  "text": "Your business may qualify for financial help through Innovation PEI. Their Web Presence Assistance program contributes toward designing, building and hosting a first website for Island businesses that don't have one yet. If you're upgrading an existing site, other programs may apply.\n\nI can provide a detailed quote, a website specification and the supporting documents you need for your funding application, so you know the project costs before you apply.",
-  "disclaimer": "Funding eligibility and approval are decided by Innovation PEI or the relevant funding organization, not by me. I can't guarantee your application will be approved.",
+  "text": "Your business may qualify for financial help through government programs. Programs for designing, building and hosting a first website or upgrading an existing site.\n\nI can provide a detailed quote, a website specification and the supporting documents you need for your funding application, so you know the project costs before you apply.",
+  "disclaimer": "Funding eligibility and approval are decided by the relevant funding organization, not by me. I can't guarantee your application will be approved.",
+  "buttonText": "Ask about a funded project",
   "linkText": "See funding programs",
   "link": "/funding",
-  "buttonText": "Ask about a funded project",
   "pageHeading": "Funding",
   "pageIntro": "Government programs that may help pay for your website or business systems. Pick your area to see what's available, then check the official pages for current details.",
   "searchLabel": "Search places or programs",
