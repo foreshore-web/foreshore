@@ -5,15 +5,19 @@
   "sections": [
     {
       "heading": "What I collect",
-      "text": "When you send an enquiry, I collect the details you choose to give me: your name, email address, and optionally your phone number, business name and project details. I don't use advertising or tracking cookies on this website."
+      "text": "When you send an enquiry, I collect the details you choose to give me: your name, email address, and optionally your phone number, business name and project details. If you sign up for emails in the footer, I collect only your email address. I don't use advertising or tracking cookies on this website."
     },
     {
       "heading": "How I use it",
-      "text": "I use your details only to reply to your enquiry, prepare a quote and, if we work together, run your project. I don't sell or rent your information, and I don't add you to a mailing list without asking."
+      "text": "I use your details only to reply to your enquiry, prepare a quote and, if we work together, run your project. I don't sell or rent your information. Sending an enquiry never adds you to my mailing list."
+    },
+    {
+      "heading": "Email sign-up",
+      "text": "Only people who enter their email in the sign-up box are added to my mailing list. I use it to send occasional tips about websites and my services.\n\nEvery email includes my name, how to reach me and a link to unsubscribe. If you unsubscribe, I'll stop emailing you within 10 business days, and you can also ask me to remove your address at any time."
     },
     {
       "heading": "Who else sees it",
-      "text": "Enquiries are delivered to my inbox through a form service, and the website is hosted by a web hosting provider. These services may store data outside Canada. They only handle your information so that the website and form can work."
+      "text": "Enquiries and sign-ups are delivered to my inbox through a form service, and the website is hosted by a web hosting provider. These services may store data outside Canada. They only handle your information so that the website and forms can work."
     },
     {
       "heading": "How long I keep it",

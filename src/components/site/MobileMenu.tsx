@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import ContactButton from "./ContactButton";
 
 type NavLink = { label: string; link: string };
 
@@ -65,9 +66,9 @@ export default function MobileMenu({
             {l.label}
           </Link>
         ))}
-        <Link href="/#contact" className="btn btn-accent" onClick={close}>
+        <ContactButton className="btn btn-accent" onOpen={close}>
           {buttonLabel}
-        </Link>
+        </ContactButton>
       </div>
     </>
   );

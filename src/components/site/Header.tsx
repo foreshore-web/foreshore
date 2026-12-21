@@ -1,6 +1,7 @@
 import Link from "next/link";
 import BrandMark from "./BrandMark";
 import MobileMenu from "./MobileMenu";
+import ContactButton from "./ContactButton";
 import { getSite } from "@/lib/content";
 
 export function Nav({ ghost = false }: { ghost?: boolean }) {
@@ -23,9 +24,7 @@ export function Nav({ ghost = false }: { ghost?: boolean }) {
           </Link>
         ))}
       </div>
-      <Link href="/#contact" className="btn btn-accent btn-sm">
-        {site.mainButton}
-      </Link>
+      <ContactButton className="btn btn-accent btn-sm">{site.mainButton}</ContactButton>
       <MobileMenu links={site.navLinks} buttonLabel={site.mainButton} />
     </nav>
   );

@@ -24,6 +24,11 @@ export default function Pricing() {
         <Link href="/#contact" className="btn btn-accent">
           {pricing.buttonText}
         </Link>
+        {pricing.pageLink && (
+          <Link className="more pricing-more" href="/pricing">
+            {pricing.pageLink}
+          </Link>
+        )}
         {pricing.notes.map((n) => (
           <p className="pricing-note muted" key={n}>
             {n}

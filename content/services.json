@@ -1,0 +1,222 @@
+{
+  "heading": "Services for businesses that already have a website",
+  "intro": "Already have a website, web app or online store? I can add the systems around it: tools that answer customers, book appointments, track competitors and take admin off your plate.\n\nEach one is built on free, open-source software and hosted for you, so you own your setup and pay no per-seat or per-task fees. Prices depend on what you need, so every job starts with a free chat and a fixed quote.",
+  "buttonText": "Ask about a service",
+  "examplesHeading": "For example",
+  "note": "The examples show how each service could be used. Tell me what slows your business down and I'll suggest the simplest setup that fixes it.",
+  "groups": [
+    {
+      "heading": "Customer conversations",
+      "items": [
+        {
+          "name": "One inbox for every message",
+          "summary": "WhatsApp, Instagram, Facebook, SMS, email and website chat in one screen, so no enquiry sits unanswered.",
+          "examples": [
+            "A physio clinic answers booking questions from Instagram and WhatsApp in one place, with a chat assistant covering evenings",
+            "A home services company assigns each new enquiry to whoever is on shift"
+          ],
+          "tools": "Chatwoot"
+        },
+        {
+          "name": "Online booking and reminders",
+          "summary": "Customers book from your website, get text or email reminders, and it all lands in your Google Calendar.",
+          "examples": [
+            "A barbershop stops taking bookings by phone and cuts no-shows with reminder texts",
+            "A trades estimator lets customers pick a site visit slot that fits around jobs"
+          ],
+          "tools": "Cal.com or Easy!Appointments"
+        },
+        {
+          "name": "Quote calculators and lead forms",
+          "summary": "A short, friendly question flow on your site that gives a ballpark price and sends you a qualified lead.",
+          "examples": [
+            "A landscaper asks for yard size and services, shows an estimate range, then books a visit",
+            "A cleaning company sorts residential from commercial enquiries before they reach the inbox"
+          ],
+          "tools": "Typebot"
+        },
+        {
+          "name": "AI phone receptionist",
+          "summary": "A voice assistant that answers calls when you can't, takes messages and books appointments.",
+          "examples": [
+            "A plumber on a job never misses an after-hours call again",
+            "A salon answers common questions like opening hours and prices, and books the rest"
+          ],
+          "tools": "Pipecat"
+        }
+      ]
+    },
+    {
+      "heading": "Back office",
+      "items": [
+        {
+          "name": "Workflow automation",
+          "summary": "The repetitive steps between your tools, done for you: new leads, invoices, approvals and follow-ups.",
+          "examples": [
+            "A website form creates the customer, sends a welcome email and adds a task, all in one go",
+            "Paid invoices update a spreadsheet and alert your bookkeeper",
+            "Hosted on a private server, so there are no per-task fees like Zapier"
+          ],
+          "tools": "n8n or Activepieces"
+        },
+        {
+          "name": "Quotes and invoices for trades",
+          "summary": "A branded portal to send estimates, turn them into invoices and get paid from your phone.",
+          "examples": [
+            "An electrician sends a voice note after a site visit and gets a PDF estimate to check and send",
+            "A landscaper tracks hours per job and bills at the end of the week"
+          ],
+          "tools": "Invoice Ninja or ERPNext"
+        },
+        {
+          "name": "Contract signing",
+          "summary": "Send contracts and forms for e-signature under your own name, without per-envelope fees.",
+          "examples": [
+            "A real estate brokerage sends listing agreements from its own branded portal",
+            "An agency gets proposals signed and stored automatically"
+          ],
+          "tools": "Documenso"
+        },
+        {
+          "name": "Paperless office",
+          "summary": "Scan receipts, invoices and letters once, and find any of them in seconds.",
+          "examples": [
+            "An accounting firm files every client receipt by name, date and amount automatically",
+            "A trades business photographs supplier invoices on site and they're archived before the van is back"
+          ],
+          "tools": "Paperless-ngx"
+        },
+        {
+          "name": "Private document search assistant",
+          "summary": "Ask questions about your own manuals, SOPs and policies, on a system that keeps your files private.",
+          "examples": [
+            "A food processor asks which cleaning procedure applies to a line and gets the answer with the source page",
+            "A law or accounting firm searches past files without uploading them to a public chatbot"
+          ],
+          "tools": "Dify and Paperless-ngx"
+        }
+      ]
+    },
+    {
+      "heading": "Sales and leads",
+      "items": [
+        {
+          "name": "CRM setup and migration",
+          "summary": "A customer list and sales pipeline you own, moved over from spreadsheets or an expensive CRM.",
+          "examples": [
+            "A growing agency moves off per-seat CRM fees and keeps its full deal history",
+            "A contractor sees every open quote and when to follow up"
+          ],
+          "tools": "Twenty"
+        },
+        {
+          "name": "Lead research and outreach",
+          "summary": "A list of businesses that fit your ideal customer, with a note on why each one fits, ready for outreach.",
+          "examples": [
+            "A B2B supplier gets a weekly list of new restaurants in the Maritimes with contact details",
+            "Follow-up emails go out from your own mailbox and stay within Canada's anti-spam rules"
+          ],
+          "tools": ""
+        }
+      ]
+    },
+    {
+      "heading": "Research and monitoring",
+      "items": [
+        {
+          "name": "Competitor and market data",
+          "summary": "Turn competitor websites and catalogues into a clean, regular feed of prices and products.",
+          "examples": [
+            "An online store gets a weekly sheet of competitor prices for its top products",
+            "A business loads its own website and documents into a knowledge base for a chat assistant"
+          ],
+          "tools": "Scrapling, Crawl4AI or Firecrawl"
+        },
+        {
+          "name": "Price, stock and tender alerts",
+          "summary": "Get an email or text the moment a page you care about changes.",
+          "examples": [
+            "A retailer hears when a competitor drops a price or a product comes back in stock",
+            "A contractor is alerted when a new public tender or a rule change is posted"
+          ],
+          "tools": "changedetection.io"
+        }
+      ]
+    },
+    {
+      "heading": "Marketing",
+      "items": [
+        {
+          "name": "Social media scheduling",
+          "summary": "Plan and approve posts for every channel in one calendar, under your own brand.",
+          "examples": [
+            "A marketing consultant gives each client a portal to approve posts before they go out"
+          ],
+          "tools": "Postiz"
+        },
+        {
+          "name": "Newsletters and email marketing",
+          "summary": "Your own mailing list system for large lists, without monthly fees that grow with every subscriber.",
+          "examples": [
+            "A shop with 20,000 subscribers stops paying Mailchimp prices for its weekly email"
+          ],
+          "tools": "listmonk"
+        },
+        {
+          "name": "Privacy-friendly analytics and SEO",
+          "summary": "See where visitors come from without cookie banners, and find what to fix for Google.",
+          "examples": [
+            "A clinic sees which pages bring bookings, without tracking people across the web",
+            "A monthly report shows which search terms you're gaining and losing"
+          ],
+          "tools": "OpenSEO"
+        }
+      ]
+    },
+    {
+      "heading": "Setups for Island businesses",
+      "items": [
+        {
+          "name": "Cottage turnover system",
+          "summary": "Bookings from Airbnb and VRBO turn into cleaning jobs, with photo checklists and low-supply alerts.",
+          "examples": [
+            "A Cavendish cottage owner stops coordinating cleaners in group texts",
+            "A property manager sees before and after photos of every turnover"
+          ],
+          "tools": ""
+        },
+        {
+          "name": "Direct booking for tours and charters",
+          "summary": "Take bookings on your own website, with a WhatsApp or text assistant that checks availability.",
+          "examples": [
+            "A North Rustico fishing charter keeps the 15 to 20% that booking sites take",
+            "A kayak rental answers \"Do you have space Saturday?\" automatically"
+          ],
+          "tools": ""
+        },
+        {
+          "name": "Rental property management",
+          "summary": "Leases, rent ledgers and maintenance requests in one place, without AppFolio or Buildium fees.",
+          "examples": [
+            "A Charlottetown landlord with a dozen units tracks rent and repair requests from one screen"
+          ],
+          "tools": ""
+        },
+        {
+          "name": "Restaurant ordering and kitchen screens",
+          "summary": "QR table ordering and kitchen screens that keep working when the internet drops.",
+          "examples": [
+            "A rural café keeps taking orders through a spotty connection",
+            "A food truck sends orders straight to a kitchen screen instead of paper tickets"
+          ],
+          "tools": "",
+          "hidden": true
+        }
+      ]
+    }
+  ],
+  "homeHeading": "Already have a website? Add the systems around it",
+  "homeIntro": "Booking, customer messages, automation and more, built on open-source tools so you avoid monthly per-seat fees. Priced per job after a free chat.",
+  "homeLink": "See all services",
+  "askLink": "Ask about this"
+}

@@ -27,6 +27,8 @@ export type Project = {
   slug: string;
   title: string;
   type: string;
+  /** Used for the filter on the Work page, such as Healthcare. */
+  industry: string;
   status: string;
   summary: string;
   cover: string;

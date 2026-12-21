@@ -1,3 +1,61 @@
 {
+  "columns": [
+    {
+      "heading": "Explore",
+      "links": [
+        {
+          "label": "Work",
+          "link": "/work"
+        },
+        {
+          "label": "Services",
+          "link": "/services"
+        },
+        {
+          "label": "Pricing",
+          "link": "/pricing"
+        },
+        {
+          "label": "How it works",
+          "link": "/#process"
+        },
+        {
+          "label": "About",
+          "link": "/#about"
+        }
+      ]
+    },
+    {
+      "heading": "Help",
+      "links": [
+        {
+          "label": "Questions",
+          "link": "/#faq"
+        },
+        {
+          "label": "Contact",
+          "link": "/#contact"
+        },
+        {
+          "label": "Privacy",
+          "link": "/privacy"
+        },
+        {
+          "label": "Terms",
+          "link": "/terms"
+        }
+      ]
+    }
+  ],
+  "contactHeading": "Get in touch",
+  "signupHeading": "Tips for your website",
+  "signupText": "An occasional email with simple ways to get more from your website. No spam, unsubscribe any time.",
+  "signupLabel": "Email address",
+  "signupButton": "Sign up",
+  "signupSending": "Signing up...",
+  "signupDone": "Thanks, you're on the list.",
+  "signupError": "Sorry, that didn't go through. Please try again.",
+  "signupSubject": "New email sign-up from the {business} website",
+  "backToTop": "Back to top",
   "socials": []
 }

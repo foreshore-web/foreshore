@@ -50,11 +50,6 @@ content:
             description: "The links along the top of every page, in order."
             component: link
             list: { collapsible: { collapsed: true, summary: "{label}" } }
-          - name: footerLinks
-            label: Footer links
-            description: "The links at the bottom of every page, in order."
-            component: link
-            list: { collapsible: { collapsed: true, summary: "{label}" } }
           - name: seo
             label: Google and sharing
             description: "What people see in search results and when your link is shared."
@@ -65,12 +60,33 @@ content:
               - { name: shareImage, label: Sharing picture, type: image, description: "Shown when your link is shared on Facebook, in messages and so on. 1200 x 630 pixels works best." }
 
       - name: footer
-        label: Social media links
+        label: Footer
         type: file
         path: content/footer.json
         format: json
         operations: { delete: false }
         fields:
+          - name: columns
+            label: Link columns
+            description: "Each column has a small heading and its own links, in order."
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{heading}" } }
+            fields:
+              - { name: heading, label: Column heading, type: string, required: true }
+              - name: links
+                label: Links
+                component: link
+                list: { collapsible: { collapsed: true, summary: "{label}" } }
+          - { name: contactHeading, label: Contact column heading, type: string, description: "Over your email, phone and town, which come from Business details. Leave blank to hide the column." }
+          - { name: signupHeading, label: Email sign-up heading, type: string, description: "Leave blank to hide the sign-up. Each sign-up arrives as an email to you, through the same service as the contact form." }
+          - { name: signupText, label: Email sign-up text, type: text }
+          - { name: signupLabel, label: Email box label, type: string, description: "Read out by screen readers and shown inside the empty box." }
+          - { name: signupButton, label: Sign-up button text, type: string }
+          - { name: signupSending, label: While sending, type: string }
+          - { name: signupDone, label: After signing up, type: string, description: "Shown in place of the form once it has gone through." }
+          - { name: signupError, label: If it fails, type: string }
+          - { name: signupSubject, label: Sign-up email subject, type: string, description: "The subject line of the email you receive." }
+          - { name: backToTop, label: Back to top text, type: string }
           - name: socials
             label: Social media
             description: "Icons in the footer. Leave the list empty to hide them."
@@ -175,12 +191,16 @@ content:
           - { name: phoneLabel, label: Phone box label, type: string, required: true, description: "The words above the phone box." }
           - { name: businessLabel, label: Business box label, type: string, required: true, description: "The words above the business name box." }
           - { name: optionalButton, label: Optional boxes link, type: string, required: true, description: "Opens the phone and business name boxes, which start hidden." }
-          - { name: projectTypeQuestion, label: Project type question, type: string, required: true, description: "The question above the project type choices." }
-          - { name: projectTypeOptions, label: Project type choices, type: string, list: { min: 1 }, description: "People must pick one of these." }
           - { name: packageQuestion, label: Package question, type: string, required: true, description: "The question above the package list. The packages are filled in for you." }
           - { name: packagePlaceholder, label: Package list starting text, type: string, required: true, description: "Shown before someone picks a package." }
           - { name: notSureOption, label: Not sure choice, type: string, required: true, description: "The last choice in the package list." }
-          - { name: goalQuestion, label: Goal question, type: string, required: true, description: "The question above the large text box." }
+          - { name: packagesLabel, label: Packages label, type: string, required: true, description: "Heading over the packages in the list." }
+          - { name: servicesLabel, label: Services label, type: string, required: true, description: "Heading over the services in the list. The services come from the Services page." }
+          - { name: dialogHeading, label: Pop-up heading, type: string, required: true, description: "On other pages the form opens as a pop-up. This is its title." }
+          - { name: dialogIntro, label: Pop-up text, type: string, description: "One line under the pop-up title." }
+          - { name: closeLabel, label: Close button name, type: string, description: "Read out by screen readers for the pop-up's close button." }
+          - { name: prefillMessage, label: Ready-written message, type: string, description: "Filled into the message box when someone clicks a package or service. {item} becomes its name." }
+          - { name: goalQuestion, label: Message question, type: string, required: true, description: "The words above the large text box. The box is optional." }
           - { name: goalPlaceholder, label: Goal example, type: string, description: "Faint example text inside the large box." }
           - { name: privacyText, label: Privacy sentence, type: string, required: true, description: "The small text above the send button." }
           - { name: privacyLinkText, label: Privacy link text, type: string, required: true, description: "The words that link to your privacy page." }
@@ -218,6 +238,7 @@ content:
       - { name: detailsLink, label: Details link text, type: string, description: "Shown inside an opened package card. It goes to the package's own page. Leave blank to hide it." }
       - { name: basicNote, label: Basic website note, type: text, description: "Shown under the packages, for people with a smaller budget. Leave blank to hide it." }
       - { name: basicNoteLink, label: Basic website link text, type: string, description: "The link at the end of that note. It goes to the contact form." }
+      - { name: pageLink, label: Pricing page link text, type: string, description: "The link in the home page pricing section to the full Pricing page. Leave blank to hide it." }
       - { name: carePlansHeading, label: Care plans heading, type: string, description: "The title above the care plans." }
       - name: carePlans
         label: Care plans
@@ -233,6 +254,41 @@ content:
       - { name: notes, label: Small notes, type: string, list: true, description: "Small print under the button, such as deposits and taxes." }
 
   # ---------------------------------------------------------------- Packages
+  # ---------------------------------------------------------------- Services
+  - name: services
+    label: Services
+    type: file
+    path: content/services.json
+    format: json
+    operations: { delete: false }
+    fields:
+      - { name: heading, label: Heading, type: string, required: true, description: "The title at the top of the Services page." }
+      - { name: intro, label: Intro text, type: text, required: true, description: "Leave an empty line to start a new paragraph. The first paragraph is also used for Google." }
+      - { name: buttonText, label: Button text, type: string, required: true, description: "The green button. It goes to the contact form." }
+      - { name: examplesHeading, label: Examples heading, type: string, required: true, description: "Shown above the examples under each service." }
+      - { name: homeHeading, label: Home page heading, type: string, required: true, description: "The title of the services section on the home page." }
+      - { name: homeIntro, label: Home page text, type: text, required: true, description: "One or two sentences under that title." }
+      - { name: homeLink, label: Home page link text, type: string, required: true, description: "The link to the Services page." }
+      - { name: askLink, label: Ask link text, type: string, description: "The link under each service that opens the contact form with it chosen." }
+      - { name: note, label: Small note, type: text, description: "Small text at the bottom of the page. Leave blank to hide it." }
+      - name: groups
+        label: Service groups
+        description: "Each group has a heading and its own list of services, in order."
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{heading}" } }
+        fields:
+          - { name: heading, label: Group heading, type: string, required: true }
+          - name: items
+            label: Services
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{name}" } }
+            fields:
+              - { name: name, label: Service name, type: string, required: true }
+              - { name: summary, label: One-line summary, type: text, required: true, description: "Shown on the closed card." }
+              - { name: examples, label: Examples, type: string, list: true, description: "Short real-world uses, each shown with a tick." }
+              - { name: tools, label: Tools, type: string, description: "Your own note of the open-source tools behind it. Not shown on the site." }
+              - { name: hidden, label: Hide from the site, type: boolean, default: false, description: "Turn on to keep this service here without showing it on the site or in the contact form." }
+
   - name: group_packages
     label: Packages
     type: group
@@ -292,13 +348,14 @@ content:
         filename: "{title}.json"
         create: { label: Add a project }
         view:
-          fields: [title, type, status, featured, order]
+          fields: [title, industry, status, featured, order]
           primary: title
           sort: [order, title]
           default: { sort: order, order: asc }
         fields:
           - { name: title, label: Project name, type: string, required: true, description: "The name of the business or project." }
           - { name: type, label: Kind of project, type: string, required: true, description: "For example: Website, Web app or Website concept." }
+          - { name: industry, label: Industry, type: string, description: "For example: Healthcare, Retail or Manufacturing. Each industry becomes a filter button on the Work page, so spell it the same way every time." }
           - name: status
             label: Status
             description: "Use Live only for real client work. Demo and Coming soon are for samples."
@@ -334,6 +391,7 @@ content:
           - { name: allWorkLink, label: See all link text, type: string, required: true, description: "The home page link to the full Work page." }
           - { name: pageHeading, label: Work page heading, type: string, required: true, description: "The title of the Work page." }
           - { name: pageIntro, label: Work page intro, type: text, required: true, description: "The text under that title. Also used as its Google description." }
+          - { name: filterAll, label: Show all button, type: string, description: "The first filter button on the Work page. The other buttons come from each project's industry." }
           - { name: featuredButtonPage, label: "Featured button: own page", type: string, required: true, description: "Used when the featured project has its own page." }
           - { name: featuredButtonLive, label: "Featured button: live site", type: string, required: true, description: "Used when it links to a live website." }
           - { name: featuredButtonDemo, label: "Featured button: demo", type: string, required: true, description: "Used when it links to a demo." }

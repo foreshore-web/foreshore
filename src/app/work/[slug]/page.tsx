@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ContactButton from "@/components/site/ContactButton";
 import PageShell from "@/components/site/PageShell";
 import Sections from "@/components/site/Sections";
 import Gallery from "@/components/site/Gallery";
@@ -71,9 +72,7 @@ export default async function ProjectPage({ params }: Props) {
 
         <div className="page-cta">
           <h3>{work.projectCtaHeading}</h3>
-          <Link className="btn btn-accent" href="/#contact">
-            {work.projectCtaButton}
-          </Link>
+          <ContactButton className="btn btn-accent">{work.projectCtaButton}</ContactButton>
         </div>
       </article>
     </PageShell>

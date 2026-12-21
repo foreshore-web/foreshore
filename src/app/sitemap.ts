@@ -8,6 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     "/",
     "/work",
+    "/services",
+    "/pricing",
     ...getProjects().filter((p) => p.hasPage).map((p) => `/work/${p.slug}`),
     ...getPackages().map((p) => `/packages/${p.slug}`),
     "/privacy",

@@ -84,7 +84,6 @@ export type Site = {
   phone?: string;
   mainButton: string;
   navLinks: Link[];
-  footerLinks: Link[];
   seo: { title: string; description: string; shareImage: string };
 };
 
@@ -92,8 +91,20 @@ export type SocialPlatform =
   | "Instagram" | "Facebook" | "LinkedIn" | "TikTok" | "X" | "YouTube" | "GitHub" | "Website";
 
 export type Footer = {
-  /* Optional: Pages CMS drops the key when the list is left empty. */
-  socials?: { platform: SocialPlatform; link: string }[];
+  columns: { heading: string; links: Link[] }[];
+  /** Heading over the email, phone and town column. */
+  contactHeading: string;
+  /** Email sign-up on the right. Leave signupHeading blank to hide it. */
+  signupHeading: string;
+  signupText: string;
+  signupLabel: string;
+  signupButton: string;
+  signupSending: string;
+  signupDone: string;
+  signupError: string;
+  signupSubject: string;
+  backToTop: string;
+  socials: { platform: SocialPlatform; link: string }[];
 };
 
 export type Hero = {
@@ -119,6 +130,8 @@ export type Work = {
   allWorkLink: string;
   pageHeading: string;
   pageIntro: string;
+  /** First filter button on the Work page, showing every project. */
+  filterAll: string;
   featuredButtonPage: string;
   featuredButtonLive: string;
   featuredButtonDemo: string;
@@ -165,6 +178,8 @@ export type Pricing = {
   /** Shown under the packages, for people who need less than any of them. */
   basicNote: string;
   basicNoteLink: string;
+  /** Link from the home page section to the full pricing page. */
+  pageLink: string;
   carePlansHeading: string;
   carePlans: CarePlan[];
   notes: string[];
@@ -189,11 +204,16 @@ export type Contact = {
   businessLabel: string;
   /** Opens the phone and business name boxes, which start hidden. */
   optionalButton: string;
-  projectTypeQuestion: string;
-  projectTypeOptions: string[];
   packageQuestion: string;
   packagePlaceholder: string;
   notSureOption: string;
+  packagesLabel: string;
+  servicesLabel: string;
+  /** Pop-up form on pages other than home. {item} becomes the package or service clicked. */
+  dialogHeading: string;
+  dialogIntro: string;
+  closeLabel: string;
+  prefillMessage: string;
   goalQuestion: string;
   goalPlaceholder: string;
   privacyText: string;
@@ -233,7 +253,6 @@ const SITE_DEFAULTS: Site = {
   siteUrl: "",
   mainButton: "",
   navLinks: [],
-  footerLinks: [],
   seo: { title: "", description: "", shareImage: "" },
 };
 
@@ -242,7 +261,6 @@ export const getSite = (): Site => {
   return {
     ...d,
     navLinks: list(d.navLinks),
-    footerLinks: list(d.footerLinks),
     seo: withDefaults(SITE_DEFAULTS.seo, d.seo ?? {}),
   };
 };
@@ -254,7 +272,30 @@ export function getSiteUrl(): URL {
   return new URL(URL.canParse(url) ? url : "http://localhost:3000");
 }
 
-export const getFooter = (): Footer => ({ socials: list(read<Footer>("footer.json").socials) });
+export const getFooter = (): Footer => {
+  const d = withDefaults<Footer>(
+    {
+      columns: [],
+      contactHeading: "",
+      signupHeading: "",
+      signupText: "",
+      signupLabel: "Email address",
+      signupButton: "Sign up",
+      signupSending: "",
+      signupDone: "",
+      signupError: "",
+      signupSubject: "",
+      backToTop: "Back to top",
+      socials: [],
+    },
+    read<Footer>("footer.json"),
+  );
+  return {
+    ...d,
+    socials: list(d.socials),
+    columns: list(d.columns).map((c) => ({ heading: c?.heading ?? "", links: list(c?.links) })),
+  };
+};
 
 const HERO_DEFAULTS: Hero = {
   eyebrow: "",
@@ -284,6 +325,7 @@ const WORK_DEFAULTS: Work = {
   allWorkLink: "",
   pageHeading: "",
   pageIntro: "",
+  filterAll: "",
   featuredButtonPage: "",
   featuredButtonLive: "",
   featuredButtonDemo: "",
@@ -310,6 +352,7 @@ const PRICING_DEFAULTS: Pricing = {
   detailsLink: "",
   basicNote: "",
   basicNoteLink: "",
+  pageLink: "",
   carePlansHeading: "",
   carePlans: [],
   notes: [],
@@ -367,11 +410,15 @@ const CONTACT_DEFAULTS: Contact = {
   phoneLabel: "",
   businessLabel: "",
   optionalButton: "",
-  projectTypeQuestion: "",
-  projectTypeOptions: [],
   packageQuestion: "",
   packagePlaceholder: "",
   notSureOption: "",
+  packagesLabel: "",
+  servicesLabel: "",
+  dialogHeading: "",
+  dialogIntro: "",
+  closeLabel: "Close",
+  prefillMessage: "",
   goalQuestion: "",
   goalPlaceholder: "",
   privacyText: "",
@@ -386,7 +433,7 @@ const CONTACT_DEFAULTS: Contact = {
 
 export const getContact = (): Contact => {
   const d = withDefaults(CONTACT_DEFAULTS, read<Contact>("contact.json"));
-  return { ...d, projectTypeOptions: list(d.projectTypeOptions) };
+  return d;
 };
 
 export const getThankYou = (): ThankYou =>
@@ -428,7 +475,45 @@ function readFolder<T>(folder: string): (Partial<T> & { slug: string })[] {
     .map((f) => ({ ...read<Partial<T>>(`${folder}/${f}`), slug: f.replace(/\.json$/, "") }));
 }
 
-const byOrder = (a: { order: number; title?: string; name?: string }, b: typeof a) =>
+export type Service = { name: string; summary: string; examples: string[]; tools: string; hidden?: boolean };
+
+export type Services = {
+  heading: string;
+  intro: string;
+  buttonText: string;
+  examplesHeading: string;
+  /** Link under each service that opens the enquiry form with it chosen. */
+  askLink: string;
+  note: string;
+  homeHeading: string;
+  homeIntro: string;
+  homeLink: string;
+  /** `id` is made from the heading, for links like /services#back-office. */
+  groups: { id: string; heading: string; items: Service[] }[];
+};
+
+export const getServices = (): Services => {
+  const d = withDefaults<Services>(
+    { heading: "", intro: "", buttonText: "", examplesHeading: "", askLink: "", note: "", homeHeading: "", homeIntro: "", homeLink: "", groups: [] },
+    read<Services>("services.json"),
+  );
+  return {
+    ...d,
+    groups: list(d.groups).map((g) => ({
+      id: (g?.heading ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+      heading: g?.heading ?? "",
+      // Hidden services stay in the CMS but don't appear on the site or in the contact form.
+      items: list(g?.items).filter((i) => !i?.hidden).map((i) => ({
+        name: i?.name ?? "",
+        summary: i?.summary ?? "",
+        examples: list(i?.examples),
+        tools: i?.tools ?? "",
+      })),
+    })),
+  };
+};
+
+const byOrder =(a: { order: number; title?: string; name?: string }, b: typeof a) =>
   a.order - b.order || (a.title ?? a.name ?? "").localeCompare(b.title ?? b.name ?? "");
 
 /** All showcase projects, one JSON file each in content/showcase, sorted by `order`. */
@@ -438,6 +523,7 @@ export function getProjects(): Project[] {
       slug: d.slug,
       title: d.title ?? "",
       type: d.type ?? "",
+      industry: d.industry ?? "",
       status: d.status ?? "",
       summary: d.summary ?? "",
       cover: d.cover ?? "",

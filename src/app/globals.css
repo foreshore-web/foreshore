@@ -4,11 +4,11 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 
 /* ---------- Design tokens ----------
-   Warm off-white, like the lighthouse boards, with dune-grass green for every
+   Plain light grey with no tint (the hero keeps its own sage), with dune-grass green for every
    button. Olive is kept for links and the contact band. Spacing is on a 4px grid. */
 :root {
-  --bg: #faf8f4;
-  --bg-2: #f2eee6;
+  --bg: #f6f6f6;
+  --bg-2: #ececec;
   --surface: #ffffff;
   --line: #24221d1f;
   --field-border: #8a857a;
@@ -275,6 +275,49 @@ details.price-card summary { gap: 16px; min-height: 80px; padding: 16px 20px; }
 .basic-note a { font-weight: 600; text-underline-offset: 4px; }
 .care-heading { margin-top: 28px; }
 
+/* Most popular package: dark olive card, same green as the contact band. */
+.price-card.is-popular, .plan.is-popular { color: #fff; background: var(--olive); }
+.is-popular :is(.muted, .tick-list) { color: #ffffffd9; }
+.is-popular .price-popular { color: var(--sand); }
+.is-popular .price-body { border-top-color: #ffffff33; }
+.price-card.is-popular summary::after { background: #fff; }
+.is-popular a:not(.btn) { color: #fff; }
+.is-popular :focus-visible { outline-color: #fff; }
+.pricing-more { font-size: 0.9375rem; }
+
+/* ---------- Pricing page ---------- */
+.pricing-page { padding-top: 64px; padding-bottom: 96px; }
+.pricing-page > .page-lead { max-width: 680px; margin-top: 16px; }
+.plans { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: stretch; gap: 16px; margin-top: 40px; display: grid; }
+.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; flex-direction: column; gap: 16px; padding: 28px 24px; font-size: 0.9375rem; display: flex; }
+.plan h3 { margin: 0; font-size: 1.25rem; }
+.plan-price { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-size: 2.25rem; font-weight: 700; line-height: 1.1; }
+.plan h4 { margin: 8px 0 0; font-size: 0.9375rem; font-weight: 600; }
+.plan .btn { align-self: flex-start; margin-top: auto; }
+.is-popular .btn-accent { color: var(--ink); background: #fff; }
+.is-popular .btn-accent:hover { background: var(--bg-2); }
+.plans-care { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.pricing-page .care-heading { margin-top: 64px; font-size: 1.5rem; }
+.pricing-page .pricing-note, .pricing-page .basic-note { max-width: 680px; margin-top: 24px; }
+.pricing-page .page-actions { margin-top: 32px; }
+
+/* ---------- Services (same split as pricing) ---------- */
+.services { grid-template-columns: 1fr 1.3fr; align-items: start; gap: 80px; display: grid; }
+.services-page { padding-top: 64px; padding-bottom: 96px; }
+.services .project-rows { margin: 0; }
+.service-tabs, .work-filter { flex-wrap: wrap; gap: 8px; margin-bottom: 8px; display: flex; }
+:is(.service-tabs, .work-filter) button {
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  cursor: pointer; min-height: 40px; padding: 0 16px; font: inherit; font-size: 0.875rem; transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+:is(.service-tabs, .work-filter) button:hover { border-color: var(--olive); }
+:is(.service-tabs, .work-filter) button[aria-pressed="true"] { color: #fff; background: var(--olive); border-color: var(--olive); }
+.service-rows { margin: 0; padding: 0; list-style: none; }
+.service-rows > li { border-bottom: 1px solid var(--line); flex-direction: column; gap: 4px; padding: 24px 0; display: flex; }
+.service-rows h4 { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+.service-examples-label { color: var(--ink); margin-top: 12px; font-size: 0.875rem; font-weight: 600; }
+.service-rows .tick-list { font-size: 0.9375rem; }
+
 /* ---------- Process: the lighthouse goes up step by step ---------- */
 .process { flex-direction: column; gap: 48px; display: flex; }
 .steps { --gap: 32px; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; display: grid; }
@@ -354,8 +397,7 @@ details.price-card summary { gap: 16px; min-height: 80px; padding: 16px 20px; }
 .enquiry :focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
 .enquiry .field-row { grid-template-columns: 1fr 1fr; gap: 20px; display: grid; }
 .enquiry .field { border: 0; flex-direction: column; gap: 8px; min-width: 0; margin: 0; padding: 0; display: flex; }
-.enquiry .field > span, .enquiry legend { padding: 0; font-size: 0.875rem; font-weight: 600; }
-.enquiry legend { margin-bottom: 8px; }
+.enquiry .field > span { padding: 0; font-size: 0.875rem; font-weight: 600; }
 .enquiry :is(input, select, textarea) {
   font: inherit; color: var(--ink); background: #fff;
   border: 1px solid var(--field-border); border-radius: 10px;
@@ -363,14 +405,18 @@ details.price-card summary { gap: 16px; min-height: 80px; padding: 16px 20px; }
 }
 .enquiry textarea { resize: vertical; min-height: 96px; }
 .enquiry textarea::placeholder { color: #6b665b; opacity: 1; }
-.enquiry .choice { flex-wrap: wrap; gap: 12px; display: flex; }
-.enquiry .choice label {
-  border: 1px solid var(--field-border); cursor: pointer; background: #fff;
-  border-radius: 10px; align-items: center; gap: 8px; min-height: 48px;
-  padding: 0 16px; font-size: 0.9375rem; font-weight: 500; display: inline-flex;
-}
-.enquiry .choice input { accent-color: var(--olive); width: auto; min-height: 0; margin: 0; }
-.enquiry .choice label:has(input:checked) { border-color: var(--olive); background: var(--bg-2); }
+/* Pop-up form on pages other than home */
+.contact-dialog { color: var(--ink); background: var(--surface); border: 0; border-radius: 16px; width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; box-shadow: 0 24px 64px -24px #00000059; }
+.contact-dialog::backdrop { background: #1a1a1a73; }
+.contact-dialog[open] { animation: dialog-in 0.2s var(--ease); }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(8px); } }
+.contact-dialog-head { justify-content: space-between; align-items: flex-start; gap: 16px; padding: 28px 32px 0; display: flex; }
+.contact-dialog-head h2 { font-size: 1.75rem; }
+.contact-dialog-head p { margin-top: 4px; font-size: 0.9375rem; }
+.contact-dialog-close { color: var(--ink-soft); cursor: pointer; background: none; border: 0; border-radius: 8px; place-items: center; width: 44px; height: 44px; margin: -8px -12px 0 0; display: grid; }
+.contact-dialog-close:hover { color: var(--ink); background: var(--bg-2); }
+.contact-dialog .enquiry { padding-top: 20px; }
+.service-ask { margin-top: 8px; font-size: 0.9375rem; }
 .enquiry .form-privacy { font-size: 0.875rem; }
 .enquiry .btn { cursor: pointer; font-family: inherit; align-self: flex-start; }
 .enquiry .btn:disabled { cursor: not-allowed; opacity: 0.6; transform: none; }
@@ -408,21 +454,38 @@ details.price-card summary { gap: 16px; min-height: 80px; padding: 16px 20px; }
 .gallery-item img { object-fit: cover; width: 100%; aspect-ratio: 3 / 2; }
 .page-cta { border-top: 1px solid var(--line); flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 48px; padding-top: 32px; display: flex; }
 .page-cta h3 { font-size: 1.25rem; }
-.work-grid { grid-template-columns: 1fr 1fr; gap: 40px 32px; margin-top: 24px; display: grid; }
+.work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; margin-top: 24px; display: grid; }
+.page .work-grid .tile h3 { font-size: 1rem; }
+.page .work-grid .tile p { font-size: 0.875rem; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; display: -webkit-box; overflow: hidden; }
+.page .work-grid + .note, .page .work-grid + .project-rows { margin-top: 40px; }
+.work-filter { margin-top: 32px; }
 .page .project-rows { margin: 24px 0; }
 
 /* ---------- Footer ---------- */
-.footer {
-  color: #ffffffd9; flex-wrap: wrap;
-  justify-content: space-between; align-items: center; gap: 16px;
-  max-width: 1280px; margin: 0 auto; padding-top: 24px; padding-bottom: 32px;
-  font-size: 0.875rem; display: flex;
-}
+.footer { color: #ffffffd9; max-width: 1280px; margin: 0 auto; padding-top: 56px; padding-bottom: 32px; font-size: 0.9375rem; }
 .wrap + .footer { border-top: 1px solid #ffffff2e; }
+.footer a { color: #fff; text-decoration: none; text-underline-offset: 4px; }
+.footer a:hover { text-decoration: underline; }
+.footer-top { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px 64px; display: grid; }
+.footer-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; display: grid; }
+.footer-heading { color: #fff; margin: 0 0 16px; font-family: var(--font-body); font-size: 0.9375rem; font-weight: 600; letter-spacing: 0; line-height: 1.4; }
+.footer-list { flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; display: flex; }
+.footer-list li { overflow-wrap: anywhere; }
+.footer-signup p { max-width: 420px; margin: 0 0 16px; }
+.signup { flex-wrap: wrap; gap: 8px; display: flex; }
+.signup input[type="email"] {
+  color: var(--ink); background: #fff; border: 1px solid transparent; border-radius: 10px;
+  flex: 1 1 220px; min-width: 0; min-height: 48px; padding: 0 16px; font: inherit;
+}
+.signup input[type="email"]:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.signup .btn { color: var(--ink); cursor: pointer; background: var(--sand); border: 0; font-family: inherit; }
+.signup .btn:hover { background: #e8d9bc; }
+.signup .btn:disabled { cursor: not-allowed; opacity: 0.7; }
+.signup-error { color: #ffd9d2; flex-basis: 100%; margin: 0; font-size: 0.875rem; font-weight: 600; }
+.signup-error:empty { display: none; }
+.footer-bottom { border-top: 1px solid #ffffff2e; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 48px; padding-top: 24px; font-size: 0.875rem; display: flex; }
 .footer-brand { align-items: center; gap: 8px; display: flex; }
-.footer-links { flex-wrap: wrap; gap: 8px 20px; display: flex; }
-.footer-links a { color: #fff; text-decoration: none; text-underline-offset: 4px; }
-.footer-links a:hover { text-decoration: underline; }
+.footer-end { align-items: center; gap: 20px; display: flex; }
 .footer-socials { flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; display: flex; }
 .footer-socials a {
   color: #fff; border: 1px solid #ffffff33; border-radius: 10px;
@@ -438,10 +501,10 @@ details.price-card summary { gap: 16px; min-height: 80px; padding: 16px 20px; }
   .chip, .spark:nth-child(2), .spark:nth-child(4) { display: none; }
   /* Tablets: the photo starts right under the buttons, so the whole lighthouse shows. */
   .hero-scene { height: calc(100% - 408px); background-position: center 45%; }
-  .brand, .more, .nav-links a, .footer-links a { align-items: center; min-height: 44px; display: inline-flex; }
+  .brand, .more, .nav-links a, .footer-list a, .footer-top-link { align-items: center; min-height: 44px; display: inline-flex; }
   .card-timeline { left: 32px; }
   .card-intro { right: 32px; }
-  .featured, .pricing, .cta, .faq { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .featured, .pricing, .cta, .faq, .services { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .featured { gap: 24px; }
   .phone { right: 12px; }
   .pricing-intro { position: static; }
@@ -460,10 +523,12 @@ details.price-card summary { gap: 16px; min-height: 80px; padding: 16px 20px; }
   .nav { padding-top: 16px; padding-bottom: 16px; }
   .nav > .btn { display: none; }
   .menu-panel { top: calc(100% - 8px); }
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 /* Too narrow for both cards without covering the lighthouse. */
 @media (max-width: 800px) { .card-timeline { display: none; } }
 @media (max-width: 640px) {
+  .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pad { --edge: 20px; }
   .section, .pricing, .cta { padding-top: 64px; padding-bottom: 64px; }
   .faq { gap: 24px; }
@@ -471,9 +536,10 @@ details.price-card summary { gap: 16px; min-height: 80px; padding: 16px 20px; }
   .nav-links { display: none; }
   .menu-toggle { display: grid; }
   .menu-panel.is-open { display: flex; }
-  .footer { flex-direction: column; align-items: flex-start; gap: 8px; padding-bottom: 24px; }
-  .footer-brand { text-wrap: balance; margin-bottom: 8px; }
-  nav.footer-links { grid-template-columns: repeat(3, auto); gap: 0 32px; display: grid; }
+  .footer { padding-top: 48px; padding-bottom: 24px; }
+  .footer-top { grid-template-columns: minmax(0, 1fr); }
+  .footer-list { gap: 0; }
+  .footer-brand { text-wrap: balance; }
   .cta-note a { align-items: center; min-height: 44px; display: inline-flex; }
   .page-back { margin: -12px 0 -8px; }
   .page-meta { margin-top: 0; }
@@ -532,13 +598,14 @@ details.price-card summary { gap: 16px; min-height: 80px; padding: 16px 20px; }
   .portrait { width: 88px; height: 104px; margin-bottom: 4px; padding-top: 8px; }
 
   .enquiry { padding: 24px 20px; }
+  .contact-dialog-head { padding: 24px 20px 0; }
   .enquiry .field-row, .page-columns, .work-grid { grid-template-columns: minmax(0, 1fr); }
   .enquiry .btn { align-self: stretch; }
-  .enquiry .choice { flex-direction: column; gap: 8px; }
   .enquiry select { appearance: none; background: #fff var(--chevron) right 12px center / 18px no-repeat; padding-right: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .load, .step.is-current { animation: none; }
   .btn, .footer-socials a, summary::after { transition: none; }
+  .contact-dialog[open] { animation: none; }
 }

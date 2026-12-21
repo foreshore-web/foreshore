@@ -1,6 +1,7 @@
 {
   "title": "Shop Floor Operations App",
   "type": "Web app",
+  "industry": "Manufacturing",
   "status": "Live",
   "summary": "A web app for a manufacturing business that keeps the shop floor organized: track order payments and deadlines, chat with the team, log timesheets and pull simple reports.",
   "cover": "/images/orders/shop-floor-cover.svg",

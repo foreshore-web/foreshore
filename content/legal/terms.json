@@ -9,7 +9,7 @@
     },
     {
       "heading": "Prices and quotes",
-      "text": "Prices shown are in Canadian dollars and are a guide. Your project's final price is the fixed price in your written quote. Applicable taxes are extra."
+      "text": "Prices shown are in Canadian dollars and are a guide. Services listed without a price are quoted per job. Your project's final price is the fixed price in your written quote. Applicable taxes are extra."
     },
     {
       "heading": "Showcase projects",
@@ -18,6 +18,10 @@
     {
       "heading": "Content and ownership",
       "text": "The text, design and images on this website belong to {owner} unless stated otherwise. Please don't copy them without permission. Once a client project is paid in full, the client owns their finished website as set out in their agreement."
+    },
+    {
+      "heading": "Hosting and ongoing services",
+      "text": "Some work, such as care plans and the systems on the Services page, includes hosting or running software for you. The details, including what's included, the monthly price and how support works, are set out in your written agreement.\n\nYour data stays yours. I keep regular backups and take reasonable care to keep things secure and running, but I can't promise any service will never be interrupted. Outside services such as domain names, text messaging, phone lines or AI usage are paid by you, either directly or passed on at cost, as your quote explains.\n\nMany of these systems are built on free, open-source software. That software stays under its own licence, owned by its authors. You own the setup and the content made for you once paid.\n\nYou can cancel an ongoing service with 30 days' notice. Before it ends, I'll give you a copy of your data in a common format. If payments stop, I'll contact you first, and the service may be paused after 30 days. Data from a cancelled or paused service is kept for 30 days and then deleted."
     },
     {
       "heading": "No guarantees",

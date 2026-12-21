@@ -2,6 +2,7 @@ import Header from "@/components/site/Header";
 import Hero from "@/components/site/Hero";
 import Work from "@/components/site/Work";
 import Pricing from "@/components/site/Pricing";
+import Services from "@/components/site/Services";
 import Process from "@/components/site/Process";
 import About from "@/components/site/About";
 import Faq from "@/components/site/Faq";
@@ -24,6 +25,7 @@ export default function Home() {
           </div>
         </div>
         <div className="wrap">
+          <Services />
           <Process />
         </div>
         <div className="band">

@@ -13,8 +13,12 @@
       "link": "/work"
     },
     {
+      "label": "Services",
+      "link": "/services"
+    },
+    {
       "label": "Pricing",
-      "link": "/#pricing"
+      "link": "/pricing"
     },
     {
       "label": "How it works",
@@ -23,32 +27,6 @@
     {
       "label": "About",
       "link": "/#about"
-    }
-  ],
-  "footerLinks": [
-    {
-      "label": "Work",
-      "link": "/work"
-    },
-    {
-      "label": "Pricing",
-      "link": "/#pricing"
-    },
-    {
-      "label": "How it works",
-      "link": "/#process"
-    },
-    {
-      "label": "Questions",
-      "link": "/#faq"
-    },
-    {
-      "label": "Privacy",
-      "link": "/privacy"
-    },
-    {
-      "label": "Terms",
-      "link": "/terms"
     }
   ],
   "seo": {

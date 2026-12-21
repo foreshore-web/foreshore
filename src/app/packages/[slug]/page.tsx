@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ContactButton from "@/components/site/ContactButton";
 import PageShell from "@/components/site/PageShell";
 import Sections from "@/components/site/Sections";
 import Gallery from "@/components/site/Gallery";
@@ -33,7 +34,7 @@ export default async function PackagePage({ params }: Props) {
   return (
     <PageShell>
       <article className="section page page-wide pad">
-        <Link className="more page-back" href="/#pricing">
+        <Link className="more page-back" href="/pricing">
           ← {text.backLink}
         </Link>
         <p className="page-meta">
@@ -46,9 +47,9 @@ export default async function PackagePage({ params }: Props) {
           </p>
         ))}
         <div className="page-actions">
-          <Link className="btn btn-accent" href="/#contact">
+          <ContactButton className="btn btn-accent" interest={pkg.name}>
             {text.buttonText}
-          </Link>
+          </ContactButton>
         </div>
 
         <div className="page-columns">
@@ -81,9 +82,9 @@ export default async function PackagePage({ params }: Props) {
 
         <div className="page-cta">
           <h3>{pkg.name}: {pkg.price}</h3>
-          <Link className="btn btn-accent" href="/#contact">
+          <ContactButton className="btn btn-accent" interest={pkg.name}>
             {text.buttonText}
-          </Link>
+          </ContactButton>
         </div>
       </article>
     </PageShell>
