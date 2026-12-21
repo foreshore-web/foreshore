@@ -16,7 +16,7 @@
     "E-commerce",
     "Products"
   ],
-  "featured": false,
+  "featured": true,
   "order": 4,
   "hasPage": true,
   "details": []

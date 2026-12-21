@@ -18,7 +18,7 @@
     "Timesheets",
     "Reports"
   ],
-  "featured": true,
+  "featured": false,
   "order": 1,
   "hasPage": true,
   "details": [
