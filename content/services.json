@@ -1,8 +1,12 @@
 {
   "heading": "Services for businesses that already have a website",
-  "intro": "Already have a website, web app or online store? I can add the systems around it: tools that answer customers, book appointments, track competitors and take admin off your plate.\n\nEach one is built on free, open-source software and hosted for you, so you own your setup and pay no per-seat or per-task fees. Prices depend on what you need, so every job starts with a free chat and a fixed quote.",
+  "intro": "Already have a website, web app or online store? I can add the systems around it: tools that answer customers, book appointments, track competitors and take admin off your plate.\n\nEach one is customized to meet the need of your business and hosted for you. Prices depend on what you need, so every job starts with a free chat and a fixed quote.",
   "buttonText": "Ask about a service",
   "examplesHeading": "For example",
+  "homeHeading": "Already have a website? Add the systems around it",
+  "homeIntro": "Booking, customer messages, automation and more, built on open-source tools so you avoid monthly per-seat fees. Priced per job after a free chat.",
+  "homeLink": "See all services",
+  "askLink": "Ask about this",
   "note": "The examples show how each service could be used. Tell me what slows your business down and I'll suggest the simplest setup that fixes it.",
   "groups": [
     {
@@ -15,7 +19,8 @@
             "A physio clinic answers booking questions from Instagram and WhatsApp in one place, with a chat assistant covering evenings",
             "A home services company assigns each new enquiry to whoever is on shift"
           ],
-          "tools": "Chatwoot"
+          "tools": "Chatwoot",
+          "hidden": false
         },
         {
           "name": "Online booking and reminders",
@@ -24,7 +29,8 @@
             "A barbershop stops taking bookings by phone and cuts no-shows with reminder texts",
             "A trades estimator lets customers pick a site visit slot that fits around jobs"
           ],
-          "tools": "Cal.com or Easy!Appointments"
+          "tools": "Cal.com or Easy!Appointments",
+          "hidden": false
         },
         {
           "name": "Quote calculators and lead forms",
@@ -33,7 +39,8 @@
             "A landscaper asks for yard size and services, shows an estimate range, then books a visit",
             "A cleaning company sorts residential from commercial enquiries before they reach the inbox"
           ],
-          "tools": "Typebot"
+          "tools": "Typebot",
+          "hidden": false
         },
         {
           "name": "AI phone receptionist",
@@ -42,7 +49,8 @@
             "A plumber on a job never misses an after-hours call again",
             "A salon answers common questions like opening hours and prices, and books the rest"
           ],
-          "tools": "Pipecat"
+          "tools": "Pipecat",
+          "hidden": false
         }
       ]
     },
@@ -57,7 +65,8 @@
             "Paid invoices update a spreadsheet and alert your bookkeeper",
             "Hosted on a private server, so there are no per-task fees like Zapier"
           ],
-          "tools": "n8n or Activepieces"
+          "tools": "n8n or Activepieces",
+          "hidden": false
         },
         {
           "name": "Quotes and invoices for trades",
@@ -66,7 +75,8 @@
             "An electrician sends a voice note after a site visit and gets a PDF estimate to check and send",
             "A landscaper tracks hours per job and bills at the end of the week"
           ],
-          "tools": "Invoice Ninja or ERPNext"
+          "tools": "Invoice Ninja or ERPNext",
+          "hidden": false
         },
         {
           "name": "Contract signing",
@@ -75,7 +85,8 @@
             "A real estate brokerage sends listing agreements from its own branded portal",
             "An agency gets proposals signed and stored automatically"
           ],
-          "tools": "Documenso"
+          "tools": "Documenso",
+          "hidden": false
         },
         {
           "name": "Paperless office",
@@ -84,7 +95,8 @@
             "An accounting firm files every client receipt by name, date and amount automatically",
             "A trades business photographs supplier invoices on site and they're archived before the van is back"
           ],
-          "tools": "Paperless-ngx"
+          "tools": "Paperless-ngx",
+          "hidden": false
         },
         {
           "name": "Private document search assistant",
@@ -93,7 +105,8 @@
             "A food processor asks which cleaning procedure applies to a line and gets the answer with the source page",
             "A law or accounting firm searches past files without uploading them to a public chatbot"
           ],
-          "tools": "Dify and Paperless-ngx"
+          "tools": "Dify and Paperless-ngx",
+          "hidden": false
         }
       ]
     },
@@ -107,7 +120,8 @@
             "A growing agency moves off per-seat CRM fees and keeps its full deal history",
             "A contractor sees every open quote and when to follow up"
           ],
-          "tools": "Twenty"
+          "tools": "Twenty",
+          "hidden": false
         },
         {
           "name": "Lead research and outreach",
@@ -116,7 +130,8 @@
             "A B2B supplier gets a weekly list of new restaurants in the Maritimes with contact details",
             "Follow-up emails go out from your own mailbox and stay within Canada's anti-spam rules"
           ],
-          "tools": ""
+          "tools": "",
+          "hidden": false
         }
       ]
     },
@@ -130,7 +145,8 @@
             "An online store gets a weekly sheet of competitor prices for its top products",
             "A business loads its own website and documents into a knowledge base for a chat assistant"
           ],
-          "tools": "Scrapling, Crawl4AI or Firecrawl"
+          "tools": "Scrapling, Crawl4AI or Firecrawl",
+          "hidden": false
         },
         {
           "name": "Price, stock and tender alerts",
@@ -139,7 +155,8 @@
             "A retailer hears when a competitor drops a price or a product comes back in stock",
             "A contractor is alerted when a new public tender or a rule change is posted"
           ],
-          "tools": "changedetection.io"
+          "tools": "changedetection.io",
+          "hidden": false
         }
       ]
     },
@@ -152,7 +169,8 @@
           "examples": [
             "A marketing consultant gives each client a portal to approve posts before they go out"
           ],
-          "tools": "Postiz"
+          "tools": "Postiz",
+          "hidden": false
         },
         {
           "name": "Newsletters and email marketing",
@@ -160,7 +178,8 @@
           "examples": [
             "A shop with 20,000 subscribers stops paying Mailchimp prices for its weekly email"
           ],
-          "tools": "listmonk"
+          "tools": "listmonk",
+          "hidden": false
         },
         {
           "name": "Privacy-friendly analytics and SEO",
@@ -169,7 +188,8 @@
             "A clinic sees which pages bring bookings, without tracking people across the web",
             "A monthly report shows which search terms you're gaining and losing"
           ],
-          "tools": "OpenSEO"
+          "tools": "OpenSEO",
+          "hidden": false
         }
       ]
     },
@@ -183,7 +203,8 @@
             "A Cavendish cottage owner stops coordinating cleaners in group texts",
             "A property manager sees before and after photos of every turnover"
           ],
-          "tools": ""
+          "tools": "",
+          "hidden": false
         },
         {
           "name": "Direct booking for tours and charters",
@@ -192,7 +213,8 @@
             "A North Rustico fishing charter keeps the 15 to 20% that booking sites take",
             "A kayak rental answers \"Do you have space Saturday?\" automatically"
           ],
-          "tools": ""
+          "tools": "",
+          "hidden": false
         },
         {
           "name": "Rental property management",
@@ -200,7 +222,8 @@
           "examples": [
             "A Charlottetown landlord with a dozen units tracks rent and repair requests from one screen"
           ],
-          "tools": ""
+          "tools": "",
+          "hidden": false
         },
         {
           "name": "Restaurant ordering and kitchen screens",
@@ -214,9 +237,5 @@
         }
       ]
     }
-  ],
-  "homeHeading": "Already have a website? Add the systems around it",
-  "homeIntro": "Booking, customer messages, automation and more, built on open-source tools so you avoid monthly per-seat fees. Priced per job after a free chat.",
-  "homeLink": "See all services",
-  "askLink": "Ask about this"
+  ]
 }
