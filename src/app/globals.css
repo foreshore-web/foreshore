@@ -285,6 +285,55 @@ details.price-card summary { gap: 16px; min-height: 80px; padding: 16px 20px; }
 .is-popular :focus-visible { outline-color: #fff; }
 .pricing-more { font-size: 0.9375rem; }
 
+/* Funding note: one quiet panel under the prices */
+.funding { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; gap: 24px 56px; padding: 32px; display: grid; }
+.funding h2 { font-size: 1.5rem; }
+.funding p { max-width: 640px; margin-top: 12px; }
+.funding-disclaimer { color: var(--ink-soft); border-left: 2px solid var(--sand); padding-left: 12px; font-size: 0.875rem; }
+.funding-actions { flex-direction: column; align-items: flex-start; gap: 16px; display: flex; }
+.pricing-page .funding { margin: 56px 0 0; }
+/* Home page: the card sits across the edge of the pricing band, half on each background. */
+.funding-bridge { background: linear-gradient(var(--bg-2) 50%, var(--bg) 50%); }
+.funding-bridge .funding { margin-bottom: 0; box-shadow: 0 12px 32px -20px #24221d40; }
+
+/* ---------- Funding pages ---------- */
+.funding-head { flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; display: flex; }
+.funding-search { color: var(--ink-soft); background: #fff; border: 1px solid var(--field-border); border-radius: 10px; flex: 0 1 360px; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; display: flex; }
+.funding-search input::-webkit-search-cancel-button { cursor: pointer; }
+.funding-search:focus-within { outline: 2px solid var(--olive); outline-offset: 2px; }
+.funding-search input { color: var(--ink); background: none; border: 0; outline: 0; flex: 1; min-width: 0; min-height: 44px; font: inherit; }
+.funding-intro { max-width: 680px; margin-top: 16px; }
+.place-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 32px 0; padding: 0; list-style: none; display: grid; }
+.place-card { color: #fff; background: var(--olive); border-radius: 12px; aspect-ratio: 4 / 3; text-decoration: none; display: block; position: relative; overflow: hidden; }
+.place-card img, .place-hero img { object-fit: cover; width: 100%; height: 100%; transition: transform 0.4s var(--ease); position: absolute; inset: 0; }
+.place-card:hover img { transform: scale(1.03); }
+.place-card::after { content: ""; background: linear-gradient(#0000008c, transparent 55%); position: absolute; inset: 0; }
+.place-hero::after { content: ""; background: linear-gradient(transparent 40%, #000000a6); position: absolute; inset: 0; }
+.place-name { z-index: 1; color: #fff; font-family: var(--font-display); letter-spacing: -0.02em; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; line-height: 1; position: absolute; bottom: 20px; left: 24px; right: 24px; }
+.place-card .place-name { font-size: clamp(1.75rem, 2.6vw, 2.25rem); top: 16px; bottom: auto; left: 20px; right: 20px; }
+.place-card:focus-visible { outline-offset: 4px; }
+.place-hero { border-radius: 16px; height: clamp(200px, 30vw, 340px); margin: 24px 0 24px; position: relative; overflow: hidden; }
+.place-hero .place-name { margin: 0; }
+.no-image .place-hero { background: var(--olive); height: auto; min-height: 160px; }
+.place-disclaimer { max-width: 720px; margin: 16px 0 8px; }
+.place-text .page-meta { margin-top: 12px; }
+.place-text .page-lead { max-width: 720px; }
+.program .status { white-space: normal; overflow-wrap: anywhere; }
+@media (min-width: 901px) {
+  .place-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "name image" "text image"; align-items: start; column-gap: 56px; margin: 24px 0 8px; display: grid; }
+  .place-top .place-hero { display: contents; }
+  .place-top .place-hero::after { display: none; }
+  .place-top .place-hero img { grid-area: image; object-fit: cover; border-radius: 16px; width: 100%; height: auto; min-height: 100%; aspect-ratio: 4 / 3; position: static; }
+  .place-top .place-name { grid-area: name; color: var(--ink); font-size: clamp(2.25rem, 4vw, 3.25rem); position: static; }
+  .place-top .place-text { grid-area: text; }
+  .place-top .place-text .page-lead { margin-top: 16px; }
+  .place-top.no-image { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "text"; }
+}
+.program-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; display: grid; }
+.program { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; flex-direction: column; gap: 8px; padding: 24px; font-size: 0.9375rem; display: flex; }
+.program h4 { margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+.program .more { margin-top: auto; padding-top: 8px; }
+
 /* ---------- Pricing page ---------- */
 .pricing-page { padding-top: 64px; padding-bottom: 96px; }
 .pricing-page > .page-lead { max-width: 680px; margin-top: 16px; }
@@ -524,6 +573,8 @@ details.price-card summary { gap: 16px; min-height: 80px; padding: 16px 20px; }
   .nav > .btn { display: none; }
   .menu-panel { top: calc(100% - 8px); }
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .place-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .program-list { grid-template-columns: minmax(0, 1fr); }
 }
 /* Too narrow for both cards without covering the lighthouse. */
 @media (max-width: 800px) { .card-timeline { display: none; } }
@@ -538,6 +589,7 @@ details.price-card summary { gap: 16px; min-height: 80px; padding: 16px 20px; }
   .menu-panel.is-open { display: flex; }
   .footer { padding-top: 48px; padding-bottom: 24px; }
   .footer-top { grid-template-columns: minmax(0, 1fr); }
+  .funding { grid-template-columns: minmax(0, 1fr); padding: 24px; }
   .footer-list { gap: 0; }
   .footer-brand { text-wrap: balance; }
   .cta-note a { align-items: center; min-height: 44px; display: inline-flex; }
@@ -600,6 +652,8 @@ details.price-card summary { gap: 16px; min-height: 80px; padding: 16px 20px; }
   .enquiry { padding: 24px 20px; }
   .contact-dialog-head { padding: 24px 20px 0; }
   .enquiry .field-row, .page-columns, .work-grid { grid-template-columns: minmax(0, 1fr); }
+  .place-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .funding-search { flex-basis: 100%; }
   .enquiry .btn { align-self: stretch; }
   .enquiry select { appearance: none; background: #fff var(--chevron) right 12px center / 18px no-repeat; padding-right: 40px; }
 }
@@ -608,4 +662,5 @@ details.price-card summary { gap: 16px; min-height: 80px; padding: 16px 20px; }
   .load, .step.is-current { animation: none; }
   .btn, .footer-socials a, summary::after { transition: none; }
   .contact-dialog[open] { animation: none; }
+  .place-card img { transition: none; }
 }

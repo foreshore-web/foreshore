@@ -1,0 +1,18 @@
+{
+  "name": "SK",
+  "fullName": "Saskatchewan",
+  "image": "",
+  "summary": "A Creative Saskatchewan grant that can pay for part of a website, social media or advertising for businesses in the creative industries.",
+  "order": 3,
+  "lastUpdated": "2026-12-20",
+  "source": "https://www.creativesask.ca/marketing-showcase/marketing/",
+  "programs": [
+    {
+      "name": "Marketing Grant",
+      "funder": "Creative Saskatchewan",
+      "summary": "Pays up to 50% of a marketing and publicity project, such as website design, social media and advertising. The Micro Stream pays up to $5,000 and the Major Stream up to $25,000, per applicant per fiscal year.",
+      "whoItsFor": "Businesses in the creative sectors Creative Saskatchewan supports. Activities funded by SK Arts or SaskCulture don't qualify.",
+      "link": "https://www.creativesask.ca/marketing-showcase/marketing/"
+    }
+  ]
+}

@@ -78,7 +78,8 @@ content:
                 component: link
                 list: { collapsible: { collapsed: true, summary: "{label}" } }
           - { name: contactHeading, label: Contact column heading, type: string, description: "Over your email, phone and town, which come from Business details. Leave blank to hide the column." }
-          - { name: signupHeading, label: Email sign-up heading, type: string, description: "Leave blank to hide the sign-up. Each sign-up arrives as an email to you, through the same service as the contact form." }
+          - { name: signupHeading, label: Email sign-up heading, type: string, description: "Leave blank to hide the sign-up." }
+          - { name: signupAccessKey, label: Sign-up Web3Forms key, type: string, description: "A separate key from the contact form's, so sign-ups land apart from enquiries. Without it, the sign-up is hidden." }
           - { name: signupText, label: Email sign-up text, type: text }
           - { name: signupLabel, label: Email box label, type: string, description: "Read out by screen readers and shown inside the empty box." }
           - { name: signupButton, label: Sign-up button text, type: string }
@@ -223,6 +224,19 @@ content:
           - { name: workButton, label: Work button text, type: string, required: true, description: "The green button. It goes to your Work page." }
           - { name: homeButton, label: Home button text, type: string, required: true, description: "The outlined button. It goes to the home page." }
 
+      - name: not_found
+        label: Page not found (404)
+        type: file
+        path: content/not-found.json
+        format: json
+        operations: { delete: false }
+        fields:
+          - { name: heading, label: Heading, type: string, required: true, description: "Shown when someone opens an address that doesn't exist." }
+          - { name: text, label: Text, type: text, description: "Leave an empty line to start a new paragraph." }
+          - { name: homeButton, label: Home button text, type: string, required: true, description: "The green button. It goes to the home page." }
+          - { name: secondButton, label: Second button text, type: string, description: "Optional outlined button. Leave blank to hide it." }
+          - { name: secondLink, label: Second button link, type: string, description: "A page on this site, such as /services." }
+
   # ---------------------------------------------------------------- Pricing
   - name: pricing
     label: Pricing section
@@ -254,6 +268,64 @@ content:
       - { name: notes, label: Small notes, type: string, list: true, description: "Small print under the button, such as deposits and taxes." }
 
   # ---------------------------------------------------------------- Packages
+  # ---------------------------------------------------------------- Funding
+  - name: funding
+    label: Funding note
+    type: file
+    path: content/funding.json
+    format: json
+    operations: { delete: false }
+    fields:
+      - { name: heading, label: Heading, type: string, description: "Shown under the prices on the home page and the Pricing page. Leave blank to hide the note." }
+      - { name: text, label: Text, type: text, description: "Leave an empty line to start a new paragraph. Only describe programs as the funder does." }
+      - { name: disclaimer, label: Disclaimer, type: text, description: "Says that approval is up to the funder. Keep this." }
+      - { name: buttonText, label: Button text, type: string, description: "Opens the contact form." }
+      - { name: linkText, label: Link text, type: string }
+      - { name: link, label: Link address, type: string, description: "A page on this site such as /funding, or a full address starting with https://" }
+      - { name: pageHeading, label: Funding page heading, type: string, description: "The title of the Funding page." }
+      - { name: pageIntro, label: Funding page intro, type: text, description: "Under the heading. Also used for Google." }
+      - { name: searchLabel, label: Search box text, type: string }
+      - { name: noResults, label: No results text, type: string }
+      - { name: lastUpdatedLabel, label: Last updated label, type: string }
+      - { name: pageDisclaimer, label: Place page disclaimer, type: text, description: "On every place page. Says the information may be out of date and must be checked. Keep this." }
+      - { name: programsHeading, label: Programs heading, type: string }
+      - { name: whoItsForLabel, label: Who it's for label, type: string }
+      - { name: officialLinkText, label: Official link text, type: string }
+      - { name: sourceLinkText, label: Source link text, type: string }
+      - { name: backLink, label: Back link text, type: string }
+      - { name: pageCtaHeading, label: Place page closing heading, type: string, description: "Above the button at the bottom of each place page. The button uses Button text above." }
+
+  - name: funding_places
+    label: Funding places
+    type: collection
+    path: content/funding-places
+    format: json
+    filename: "{name}.json"
+    create: { label: Add a place }
+    view:
+      fields: [name, lastUpdated, order]
+      primary: name
+      sort: [order, name]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: name, label: Short name, type: string, required: true, description: "Shown big on the card, such as PEI. The page address comes from the file name, so it stays the same if you change this later." }
+      - { name: fullName, label: Full name, type: string, description: "Shown on the place's own page, such as Prince Edward Island." }
+      - { name: image, label: Picture, type: image, description: "A wide photo of the place. Shrink it to about 1600 pixels wide first." }
+      - { name: summary, label: Short summary, type: text, required: true, description: "One sentence. Also searched and used for Google." }
+      - { name: order, label: Position in the list, type: number, default: 10, description: "Lower numbers come first." }
+      - { name: lastUpdated, label: Last updated, type: date, required: true, description: "Change this every time you check the programs." }
+      - { name: source, label: Source page, type: string, description: "Where you found the programs. The full address, starting with https://" }
+      - name: programs
+        label: Funding programs
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{name}" } }
+        fields:
+          - { name: name, label: Program name, type: string, required: true, description: "Exactly as the funder writes it." }
+          - { name: funder, label: Funder, type: string, description: "Such as Innovation PEI." }
+          - { name: summary, label: What it covers, type: text, required: true, description: "Describe it the way the funder does. Don't add amounts you haven't confirmed." }
+          - { name: whoItsFor, label: Who it's for, type: text }
+          - { name: link, label: Official page, type: string, description: "The funder's page for this program, starting with https://" }
+
   # ---------------------------------------------------------------- Services
   - name: services
     label: Services

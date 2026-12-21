@@ -1,0 +1,18 @@
+{
+  "name": "NWT",
+  "fullName": "Northwest Territories",
+  "image": "",
+  "summary": "A Government of the Northwest Territories program that can help NWT businesses with marketing, including internet marketing.",
+  "order": 2,
+  "lastUpdated": "2026-12-20",
+  "source": "https://www.iti.gov.nt.ca/en/services/support-entrepreneurs-and-economic-development-seed",
+  "programs": [
+    {
+      "name": "SEED: Entrepreneur Support",
+      "funder": "Government of the Northwest Territories, Industry, Tourism and Investment",
+      "summary": "Up to $25,000 across four categories. The Market and Product Development category covers marketing existing NWT products through trade shows, print advertising, internet marketing or similar activities. Funding is available from April 1 to March 31 each year.",
+      "whoItsFor": "NWT businesses and entrepreneurs. You put in 30% of project costs in Yellowknife, Hay River, Fort Smith and Inuvik, and 20% elsewhere.",
+      "link": "https://www.iti.gov.nt.ca/en/services/support-entrepreneurs-and-economic-development-seed"
+    }
+  ]
+}

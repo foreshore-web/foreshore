@@ -96,6 +96,8 @@ export type Footer = {
   contactHeading: string;
   /** Email sign-up on the right. Leave signupHeading blank to hide it. */
   signupHeading: string;
+  /** Web3Forms key for sign-ups only, kept apart from the contact form's key. Blank hides the sign-up. */
+  signupAccessKey: string;
   signupText: string;
   signupLabel: string;
   signupButton: string;
@@ -278,6 +280,7 @@ export const getFooter = (): Footer => {
       columns: [],
       contactHeading: "",
       signupHeading: "",
+      signupAccessKey: "",
       signupText: "",
       signupLabel: "Email address",
       signupButton: "Sign up",
@@ -442,6 +445,14 @@ export const getThankYou = (): ThankYou =>
     read<ThankYou>("thank-you.json"),
   );
 
+export type NotFound = { heading: string; text: string; homeButton: string; secondButton: string; secondLink: string };
+
+export const getNotFound = (): NotFound =>
+  withDefaults<NotFound>(
+    { heading: "Page not found", text: "", homeButton: "Back to the home page", secondButton: "", secondLink: "" },
+    read<NotFound>("not-found.json"),
+  );
+
 export const getPackagePage = (): PackagePage =>
   withDefaults<PackagePage>(
     {
@@ -473,6 +484,70 @@ function readFolder<T>(folder: string): (Partial<T> & { slug: string })[] {
   return files
     .filter((f) => f.endsWith(".json"))
     .map((f) => ({ ...read<Partial<T>>(`${folder}/${f}`), slug: f.replace(/\.json$/, "") }));
+}
+
+const FUNDING_DEFAULTS = {
+  /* The note under the prices */
+  heading: "",
+  text: "",
+  disclaimer: "",
+  linkText: "",
+  link: "",
+  buttonText: "",
+  /* The /funding pages */
+  pageHeading: "",
+  pageIntro: "",
+  searchLabel: "Search",
+  noResults: "",
+  lastUpdatedLabel: "Last updated",
+  pageDisclaimer: "",
+  programsHeading: "",
+  whoItsForLabel: "",
+  officialLinkText: "",
+  sourceLinkText: "",
+  backLink: "",
+  pageCtaHeading: "",
+};
+export type Funding = typeof FUNDING_DEFAULTS;
+
+export const getFunding = (): Funding => withDefaults(FUNDING_DEFAULTS, read<Funding>("funding.json"));
+
+export type FundingProgram = { name: string; funder: string; summary: string; whoItsFor: string; link: string };
+
+export type FundingPlace = {
+  slug: string;
+  name: string;
+  fullName: string;
+  image: string;
+  summary: string;
+  order: number;
+  /** YYYY-MM-DD, as the CMS date field saves it. */
+  lastUpdated: string;
+  source: string;
+  programs: FundingProgram[];
+};
+
+/** One JSON file per place in content/funding-places, sorted by `order`. */
+export function getFundingPlaces(): FundingPlace[] {
+  return readFolder<FundingPlace>("funding-places")
+    .map((d) => ({
+      slug: d.slug,
+      name: d.name ?? "",
+      fullName: d.fullName ?? "",
+      image: d.image ?? "",
+      summary: d.summary ?? "",
+      order: Number(d.order ?? 999),
+      lastUpdated: d.lastUpdated ?? "",
+      source: d.source ?? "",
+      programs: list(d.programs).map((p) => ({
+        name: p?.name ?? "",
+        funder: p?.funder ?? "",
+        summary: p?.summary ?? "",
+        whoItsFor: p?.whoItsFor ?? "",
+        link: p?.link ?? "",
+      })),
+    }))
+    .sort(byOrder);
 }
 
 export type Service = { name: string; summary: string; examples: string[]; tools: string; hidden?: boolean };

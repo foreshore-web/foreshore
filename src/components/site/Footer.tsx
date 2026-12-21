@@ -2,7 +2,7 @@ import Link from "next/link";
 import BrandMark from "./BrandMark";
 import SignupForm from "./SignupForm";
 import SocialIcon from "./SocialIcon";
-import { getContact, getFooter, getSite } from "@/lib/content";
+import { getFooter, getSite } from "@/lib/content";
 
 /* Worked out when the site is built, so it updates on every new deploy. */
 async function copyrightYear() {
@@ -16,7 +16,7 @@ const withHttps = (link: string) => (/^https?:\/\//i.test(link) ? link : `https:
 export default async function Footer() {
   const site = getSite();
   const footer = getFooter();
-  const key = getContact().formAccessKey.trim();
+  const key = footer.signupAccessKey.trim();
   /* Only entries with a link are shown; an empty list hides the icon row. */
   const socials = footer.socials
     .filter((s) => s.link?.trim())

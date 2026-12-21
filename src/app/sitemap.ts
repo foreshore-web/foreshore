@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getPackages, getProjects, getSiteUrl } from "@/lib/content";
+import { getFundingPlaces, getPackages, getProjects, getSiteUrl } from "@/lib/content";
 
 export const dynamic = "force-static";
 
@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/work",
     "/services",
     "/pricing",
+    "/funding",
+    ...getFundingPlaces().map((p) => `/funding/${p.slug}`),
     ...getProjects().filter((p) => p.hasPage).map((p) => `/work/${p.slug}`),
     ...getPackages().map((p) => `/packages/${p.slug}`),
     "/privacy",

@@ -16,6 +16,10 @@
           "link": "/pricing"
         },
         {
+          "label": "Funding",
+          "link": "/funding"
+        },
+        {
           "label": "How it works",
           "link": "/#process"
         },
@@ -49,6 +53,7 @@
   ],
   "contactHeading": "Get in touch",
   "signupHeading": "Tips for your website",
+  "signupAccessKey": "",
   "signupText": "An occasional email with simple ways to get more from your website. No spam, unsubscribe any time.",
   "signupLabel": "Email address",
   "signupButton": "Sign up",

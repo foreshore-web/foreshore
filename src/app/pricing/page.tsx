@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContactButton from "@/components/site/ContactButton";
 import PageShell from "@/components/site/PageShell";
+import Funding from "@/components/site/Funding";
 import { getPackagePage, getPackages, getPricing, getSite } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -94,6 +95,7 @@ export default function PricingPage() {
         <div className="page-actions">
           <ContactButton className="btn btn-accent">{pricing.buttonText}</ContactButton>
         </div>
+        <Funding />
       </section>
     </PageShell>
   );
