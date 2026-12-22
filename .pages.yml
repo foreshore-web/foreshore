@@ -436,13 +436,13 @@ content:
             options:
               values: [Live, Demo, Coming soon]
           - { name: summary, label: Short summary, type: text, required: true, description: "One or two sentences on what it is and who it's for." }
-          - { name: cover, label: Main picture, type: image, description: "A wide screenshot. Shown on the Work page, and on the home page if this project is featured." }
+          - { name: cover, label: Main picture, type: image, description: "A wide screenshot. Shown on the Work page and the home page." }
           - { name: screenshots, label: More screenshots, type: image, options: { multiple: true }, description: "A gallery on the project's own page." }
           - { name: mobileScreenshot, label: Phone screenshot, type: image, description: "A tall screenshot, shown beside the main picture when this project is featured." }
           - { name: liveUrl, label: Live website address, type: string, description: "The full address, starting with https:// Leave blank if there isn't one." }
           - { name: demoUrl, label: Demo address, type: string, description: "The full address, starting with https:// Leave blank if there isn't one." }
           - { name: tags, label: Tags, type: string, list: true, description: "A few words shown at the bottom of the project's own page." }
-          - { name: featured, label: Feature on the home page, type: boolean, default: false, description: "The one project shown with a picture on the home page. The rest are listed as text. Turn on for one project only, and give it a main picture." }
+          - { name: featured, label: Feature on the home page, type: boolean, default: false, description: "The one large project on the home page. The next three by position are shown as cards under it, and the rest are on the Work page. Turn on for one project only, and give it a main picture." }
           - { name: order, label: Position in the list, type: number, default: 10, description: "Lower numbers come first." }
           - { name: hasPage, label: Has its own page, type: boolean, default: false, description: "Turn on to give the project a full page. If off, it links straight to the live site or demo." }
           - name: details
@@ -470,7 +470,7 @@ content:
           - { name: featuredButtonOther, label: "Featured button: no link", type: string, required: true, description: "Used when there's nothing to link to. It goes to the contact form." }
           - name: inviteTile
             label: Your business here
-            description: "The invitation at the end of the project list."
+            description: "The green card after the projects on the home page. It goes to the contact form."
             type: object
             fields:
               - { name: show, label: Show it, type: boolean, default: true, description: "Turn off to hide the invitation." }

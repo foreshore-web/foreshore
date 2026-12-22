@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MaybeLink, ProjectRow } from "./ProjectTile";
+import ProjectTile, { MaybeLink } from "./ProjectTile";
 import { getProjects, getWork, img, projectHref, type Project, type Work as WorkText } from "@/lib/content";
 
 function featuredButton(p: Project, work: WorkText) {
@@ -9,13 +9,13 @@ function featuredButton(p: Project, work: WorkText) {
   return work.featuredButtonOther;
 }
 
-/* One large featured project with its picture, then everything else as text. */
+/* One large featured project, then a row of cards: three more projects and the invitation. The rest are on /work. */
 export default function Work() {
   const work = getWork();
   const projects = getProjects();
   const withPicture = projects.filter((p) => p.cover);
   const featured = withPicture.find((p) => p.featured) ?? withPicture[0];
-  const others = projects.filter((p) => p !== featured);
+  const others = projects.filter((p) => p !== featured).slice(0, 3);
   const invite = work.inviteTile;
 
   return (
@@ -48,12 +48,23 @@ export default function Work() {
         </MaybeLink>
       )}
 
-      <ul className="project-rows project-rows-home">
+      <ul className="work-cards">
         {others.map((p) => (
-          <ProjectRow key={p.slug} title={p.title} status={p.status} text={p.summary} href={projectHref(p)} />
+          <li key={p.slug}>
+            <ProjectTile project={p} />
+          </li>
         ))}
         {invite.show && (
-          <ProjectRow title={invite.title} status={invite.label} text={invite.text} href="/#contact" />
+          <li>
+            <Link className="tile tile-invite" href="/#contact">
+              <div className="shot" aria-hidden="true" />
+              <div className="tile-meta">
+                <h3>{invite.title}</h3>
+                <span className="status">{invite.label}</span>
+              </div>
+              <p className="muted">{invite.text}</p>
+            </Link>
+          </li>
         )}
       </ul>
 

@@ -20,13 +20,15 @@ export function MaybeLink({ href, className, children }: MaybeLinkProps) {
   );
 }
 
-/* A project with a cover image. */
+/* A project as a picture card. The picture area stays blank until a cover is added. */
 export default function ProjectTile({ project }: { project: Project }) {
   return (
     <MaybeLink className="tile" href={projectHref(project)}>
       <div className="shot">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={img(project.cover)} alt="" loading="lazy" />
+        {project.cover && (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img src={img(project.cover)} alt="" loading="lazy" />
+        )}
       </div>
       <div className="tile-meta">
         <h3>{project.title}</h3>
