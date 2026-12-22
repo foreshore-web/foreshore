@@ -16,7 +16,7 @@
     "Leisure",
     "E-Commerce"
   ],
-  "featured": false,
+  "featured": true,
   "order": 10,
   "hasPage": true,
   "details": []
