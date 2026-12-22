@@ -1,0 +1,13 @@
+{
+  "title": "Tsuyoi Ko - Taekwondo Academy",
+  "type": "Website",
+  "industry": "Sports",
+  "status": "Demo",
+  "summary": "TSUYOI KO is a kids' Taekwondo academy dedicated to building confidence, discipline, and strength through martial arts. With expert instruction and a supportive environment, young students develop valuable life skills while learning the art of Taekwondo.",
+  "tags": [
+    "sports"
+  ],
+  "featured": false,
+  "order": 10,
+  "hasPage": true
+}
