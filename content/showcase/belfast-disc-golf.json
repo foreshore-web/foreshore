@@ -1,0 +1,21 @@
+{
+  "title": "Belfast Disc Golf",
+  "type": "Website, E-Commerce",
+  "industry": "Sports, Outdoor Recreation, Leisure",
+  "status": "Live",
+  "summary": "Belfast Disc Golf is an 18-hole course set across 40 acres of hilly woods, streams and red dirt in Belfast, Prince Edward Island, with red and blue tees on every hole. Open year-round, it has a licensed clubhouse, a disc shop and on-site camping, and is rated 4.7 out of 5 on UDisc.",
+  "cover": "/images/disc-golf-desktop-ss.png",
+  "mobileScreenshot": "/images/disc-golf-mobile-ss.png",
+  "liveUrl": "https://disc-golf-site.vercel.app/",
+  "demoUrl": "https://belfastdiscgolf.odoo.com",
+  "tags": [
+    "Website",
+    "Sports",
+    "Outdoor Recreation",
+    "Leisure",
+    "E-Commerce"
+  ],
+  "featured": false,
+  "order": 10,
+  "hasPage": true
+}
