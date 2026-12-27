@@ -8,7 +8,7 @@
   "stepsCardTitle": "Online in 5 steps",
   "introCardTitle": "Hi, I'm Ankit",
   "introCardText": "One local person, from first hello to launch day.",
-  "avatar": "/images/memoji-thumbs.png",
+  "avatar": "/images/hero/memoji-thumbs.png",
   "checklist": [
     "Works on phones",
     "Clear, fixed price",
@@ -18,9 +18,9 @@
   "sceneImage": "/images/old-church.jpg",
   "sceneImageMobile": "/images/hero/covehead-lighthouse.webp",
   "floatingIcons": [
-    "/images/pencil.webp",
-    "/images/rocket.webp",
-    "/images/browser.webp",
-    "/images/bubble.webp"
+    "/images/hero/pencil.webp",
+    "/images/hero/rocket.webp",
+    "/images/hero/browser.webp",
+    "/images/hero/bubble.webp"
   ]
 }
