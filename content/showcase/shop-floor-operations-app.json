@@ -36,11 +36,11 @@
     },
     {
       "heading": "Problems",
-      "text": "A small manufacturing business was tracking orders, payments and deadlines across spreadsheets, sticky notes and text messages. Things slipped through the cracks, and nobody had a clear picture of the week ahead.\n\n- Orders were managed through a basic Google Sheet, making tracking and coordination difficult.\n- No centralized view of order progress, production stages, or machine assignments.\n- Serial numbers and machine tracking required manual work.\n- Payment balances and outstanding amounts were difficult to monitor.\n- Limited visibility into departmental delays, deadlines, and scheduling.\n- Staff lacked clear accountability, communication, and role-based access.\n- Customers had no convenient way to check order progress."
+      "text": "The company relied on a basic Google Sheet to manage orders, making it difficult to track production progress, machine assignments, serial numbers, payments, and deadlines. Manual processes, limited visibility, and scattered communication made coordination between departments challenging."
     },
     {
       "heading": "Solutions - What the app does",
-      "text": "- Replaced the Google Sheet with a centralized order management system.\n- Created live production boards to track orders, machines, and workflow stages.\n- Automated serial number assignment and tracking.\n- Added payment tracking, balances, and overdue alerts.\n- Introduced production scheduling, deadlines, and delay reports.\n- Added staff permissions, activity logs, and built-in team messaging.\n- Created a customer-facing order tracking portal with progress updates."
+      "text": "Developed a centralized order management system that streamlined the entire workflow. Added production tracking boards, automated serial number assignment, payment monitoring, scheduling, delay reports, role-based access, team messaging, and a customer-facing order tracking portal."
     }
   ]
 }
