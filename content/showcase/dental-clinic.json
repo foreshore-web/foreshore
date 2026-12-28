@@ -9,6 +9,7 @@
   "summary": "A calm, welcoming site for a family dental clinic, with services, team bios and online appointment requests.",
   "cover": "/images/screenshot-2026-12-18-183222.png",
   "screenshots": [],
+  "beforeAfter": [],
   "mobileScreenshot": "/images/img-0071.jpeg",
   "liveUrl": "",
   "demoUrl": "https://dentist.foreshoreweb.workers.dev/",
@@ -18,7 +19,7 @@
     "Booking"
   ],
   "featured": false,
-  "order": 2,
+  "order": 4,
   "hasPage": false,
   "details": []
 }
