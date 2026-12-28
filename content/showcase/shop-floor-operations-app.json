@@ -15,6 +15,7 @@
     "/images/orders/new-order.png",
     "/images/orders/subscriptions.png"
   ],
+  "beforeAfter": [],
   "mobileScreenshot": "",
   "liveUrl": "",
   "demoUrl": "",
@@ -26,7 +27,7 @@
     "Reports"
   ],
   "featured": true,
-  "order": 4,
+  "order": 3,
   "hasPage": true,
   "details": [
     {
