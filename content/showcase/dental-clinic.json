@@ -1,6 +1,9 @@
 {
   "title": "Dental Clinic",
-  "type": "Website concept",
+  "type": [
+    "Website",
+    "Concept"
+  ],
   "industry": "Healthcare",
   "status": "Demo",
   "summary": "A calm, welcoming site for a family dental clinic, with services, team bios and online appointment requests.",

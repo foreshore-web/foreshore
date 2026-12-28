@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StatusTag, TypeBadges } from "./ProjectBadges";
 import { img, projectHref, type Project } from "@/lib/format";
 
 type MaybeLinkProps = { href: string; className: string; children: React.ReactNode };
@@ -30,19 +31,18 @@ export default function ProjectTile({ project }: { project: Project }) {
           <img src={img(project.cover)} alt="" loading="lazy" />
         )}
       </div>
-      <div className="tile-meta">
-        <h3>{project.title}</h3>
-        <span className="status">{project.status}</span>
-      </div>
+      <StatusTag status={project.status} />
+      <h3>{project.title}</h3>
+      <TypeBadges types={project.type} />
       <p className="muted">{project.summary}</p>
     </MaybeLink>
   );
 }
 
-type RowProps = { title: string; status: string; text: string; href: string };
+type RowProps = { title: string; status: React.ReactNode; text: string; href: string; children?: React.ReactNode };
 
 /* A project with nothing to show yet, listed as text. */
-export function ProjectRow({ title, status, text, href }: RowProps) {
+export function ProjectRow({ title, status, text, href, children }: RowProps) {
   return (
     <li>
       <MaybeLink className="project-row" href={href}>
@@ -50,6 +50,7 @@ export function ProjectRow({ title, status, text, href }: RowProps) {
           <h3>{title}</h3>
           <span className="status">{status}</span>
         </div>
+        {children}
         <p className="muted">{text}</p>
       </MaybeLink>
     </li>

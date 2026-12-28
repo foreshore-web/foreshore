@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StatusTag, TypeBadges } from "./ProjectBadges";
 import ProjectTile, { MaybeLink } from "./ProjectTile";
 import { getProjects, getWork, img, projectHref, type Project, type Work as WorkText } from "@/lib/content";
 
@@ -40,7 +41,10 @@ export default function Work() {
             )}
           </div>
           <div className="featured-copy">
-            <p className="status">{[featured.type, featured.status].filter(Boolean).join(" · ")}</p>
+            <div className="project-meta">
+              <StatusTag status={featured.status} />
+              <TypeBadges types={featured.type} full />
+            </div>
             <h3>{featured.title}</h3>
             <p className="muted">{featured.summary}</p>
             <span className="btn btn-accent">{featuredButton(featured, work)}</span>

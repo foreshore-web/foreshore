@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import BeforeAfter from "@/components/site/BeforeAfter";
 import ContactButton from "@/components/site/ContactButton";
 import PageShell from "@/components/site/PageShell";
+import { StatusTag, TypeBadges } from "@/components/site/ProjectBadges";
 import Sections from "@/components/site/Sections";
 import Gallery from "@/components/site/Gallery";
 import { getProjects, getSite, getWork, img } from "@/lib/content";
@@ -39,7 +41,10 @@ export default async function ProjectPage({ params }: Props) {
         <Link className="more page-back" href="/work">
           ← {work.projectBackLink}
         </Link>
-        <p className="page-meta">{[project.type, project.status].filter(Boolean).join(" · ")}</p>
+        <div className="project-meta">
+          <StatusTag status={project.status} />
+          <TypeBadges types={project.type} full />
+        </div>
         <h2>{project.title}</h2>
         <p className="page-lead muted">{project.summary}</p>
         {(project.liveUrl || project.demoUrl) && (
@@ -66,6 +71,14 @@ export default async function ProjectPage({ params }: Props) {
 
         <div className="page-body">
           <Sections sections={project.details} />
+          {project.beforeAfter.length > 0 && (
+            <section className="page-section">
+              <h3>{work.beforeAfterHeading}</h3>
+              {project.beforeAfter.map((p) => (
+                <BeforeAfter key={p.before + p.after} {...p} />
+              ))}
+            </section>
+          )}
           <Gallery images={project.screenshots} heading={work.screenshotsHeading} />
           {project.tags.length > 0 && <p className="page-small muted">{project.tags.join("\u00a0· ")}</p>}
         </div>

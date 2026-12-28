@@ -426,8 +426,15 @@ content:
           default: { sort: order, order: asc }
         fields:
           - { name: title, label: Project name, type: string, required: true, description: "The name of the business or project." }
-          - { name: type, label: Kind of project, type: string, required: true, description: "For example: Website, Web app or Website concept." }
-          - { name: industry, label: Industry, type: string, description: "For example: Healthcare, Retail or Manufacturing. Each industry becomes a filter button on the Work page, so spell it the same way every time." }
+          - name: type
+            label: Kind of project
+            description: "Pick one or more. Cards show the first three as icons, and the project's own page shows every name."
+            type: select
+            required: true
+            options:
+              multiple: true
+              values: [Website, Web app, Concept, SaaS, Android app, iOS app, E-commerce]
+          - { name: industry, label: Industry, type: string, description: "For example: Healthcare, Retail or Manufacturing. Each industry becomes a button in the Work page filters, so spell it the same way every time." }
           - name: status
             label: Status
             description: "Use Live only for real client work. Demo and Coming soon are for samples."
@@ -437,7 +444,15 @@ content:
               values: [Live, Demo, Coming soon]
           - { name: summary, label: Short summary, type: text, required: true, description: "One or two sentences on what it is and who it's for." }
           - { name: cover, label: Main picture, type: image, description: "A wide screenshot. Shown on the Work page and the home page." }
-          - { name: screenshots, label: More screenshots, type: image, options: { multiple: true }, description: "A gallery on the project's own page." }
+          - { name: screenshots, label: More screenshots, type: image, options: { multiple: true }, description: "A row of pictures on the project's own page. Each opens large when clicked." }
+          - name: beforeAfter
+            label: Before and after
+            description: "Adds a slider to the project's own page that compares the old site with the new one. Use two screenshots of the same shape."
+            type: object
+            list: true
+            fields:
+              - { name: before, label: Before picture, type: image, required: true, description: "The old website." }
+              - { name: after, label: New screenshot to compare, type: image, required: true, description: "The same page on the new website." }
           - { name: mobileScreenshot, label: Phone screenshot, type: image, description: "A tall screenshot, shown beside the main picture when this project is featured." }
           - { name: liveUrl, label: Live website address, type: string, description: "The full address, starting with https:// Leave blank if there isn't one." }
           - { name: demoUrl, label: Demo address, type: string, description: "The full address, starting with https:// Leave blank if there isn't one." }
@@ -463,7 +478,12 @@ content:
           - { name: allWorkLink, label: See all link text, type: string, required: true, description: "The home page link to the full Work page." }
           - { name: pageHeading, label: Work page heading, type: string, required: true, description: "The title of the Work page." }
           - { name: pageIntro, label: Work page intro, type: text, required: true, description: "The text under that title. Also used as its Google description." }
-          - { name: filterAll, label: Show all button, type: string, description: "The first filter button on the Work page. The other buttons come from each project's industry." }
+          - { name: filterAll, label: Show all button, type: string, description: "The first button in each filter on the Work page, showing every project." }
+          - { name: searchLabel, label: Search box text, type: string, description: "The grey text inside the search box on the Work page." }
+          - { name: moreFilters, label: Filter button name, type: string, description: "The button shows only an icon. Screen readers read this name aloud." }
+          - { name: industryLabel, label: Industry filter title, type: string, description: "The title above the industry buttons." }
+          - { name: typeLabel, label: Kind of project filter title, type: string, description: "The title above the kind of project buttons." }
+          - { name: noResults, label: No results text, type: string, description: "Shown when no project matches the search and filters." }
           - { name: featuredButtonPage, label: "Featured button: own page", type: string, required: true, description: "Used when the featured project has its own page." }
           - { name: featuredButtonLive, label: "Featured button: live site", type: string, required: true, description: "Used when it links to a live website." }
           - { name: featuredButtonDemo, label: "Featured button: demo", type: string, required: true, description: "Used when it links to a demo." }
@@ -479,6 +499,7 @@ content:
               - { name: text, label: Text, type: string, description: "One short line under the title." }
           - { name: projectBackLink, label: Back link text, type: string, required: true, description: "The link at the top of a project page that returns to all work." }
           - { name: screenshotsHeading, label: Screenshots heading, type: string, required: true, description: "The title above a project's screenshots." }
+          - { name: beforeAfterHeading, label: Before and after heading, type: string, description: "The title above a project's before and after slider." }
           - { name: projectCtaHeading, label: Closing question, type: string, required: true, description: "Shown at the bottom of every project page." }
           - { name: projectCtaButton, label: Closing button text, type: string, required: true, description: "The button beside that question. It goes to the contact form." }
           - { name: liveButton, label: Live site button text, type: string, required: true, description: "The button on a project page that opens the live website." }

@@ -134,6 +134,11 @@ export type Work = {
   pageIntro: string;
   /** First filter button on the Work page, showing every project. */
   filterAll: string;
+  searchLabel: string;
+  moreFilters: string;
+  industryLabel: string;
+  typeLabel: string;
+  noResults: string;
   featuredButtonPage: string;
   featuredButtonLive: string;
   featuredButtonDemo: string;
@@ -141,6 +146,7 @@ export type Work = {
   inviteTile: { show: boolean; title: string; label: string; text: string };
   projectBackLink: string;
   screenshotsHeading: string;
+  beforeAfterHeading: string;
   projectCtaHeading: string;
   projectCtaButton: string;
   liveButton: string;
@@ -329,6 +335,11 @@ const WORK_DEFAULTS: Work = {
   pageHeading: "",
   pageIntro: "",
   filterAll: "",
+  searchLabel: "Search projects",
+  moreFilters: "Filters",
+  industryLabel: "Industry",
+  typeLabel: "Kind of project",
+  noResults: "",
   featuredButtonPage: "",
   featuredButtonLive: "",
   featuredButtonDemo: "",
@@ -336,6 +347,7 @@ const WORK_DEFAULTS: Work = {
   inviteTile: { show: false, title: "", label: "", text: "" },
   projectBackLink: "",
   screenshotsHeading: "",
+  beforeAfterHeading: "",
   projectCtaHeading: "",
   projectCtaButton: "",
   liveButton: "",
@@ -597,12 +609,13 @@ export function getProjects(): Project[] {
     .map((d) => ({
       slug: d.slug,
       title: d.title ?? "",
-      type: d.type ?? "",
+      type: [d.type ?? []].flat(),
       industry: d.industry ?? "",
       status: d.status ?? "",
       summary: d.summary ?? "",
       cover: d.cover ?? "",
       screenshots: d.screenshots ?? [],
+      beforeAfter: (d.beforeAfter ?? []).filter((p) => p?.before && p?.after),
       mobileScreenshot: d.mobileScreenshot ?? "",
       liveUrl: d.liveUrl ?? "",
       demoUrl: d.demoUrl ?? "",

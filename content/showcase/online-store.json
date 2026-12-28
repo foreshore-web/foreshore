@@ -1,6 +1,8 @@
 {
   "title": "V.VI.IX",
-  "type": "Website",
+  "type": [
+    "Website"
+  ],
   "industry": "Retail",
   "status": "Demo",
   "summary": "An online store for a clothing label, with easy size selection, clean product galleries and secure checkout.",

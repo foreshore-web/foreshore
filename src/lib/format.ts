@@ -26,13 +26,15 @@ export type Section = { heading: string; text: string };
 export type Project = {
   slug: string;
   title: string;
-  type: string;
+  /** Kinds of project, such as Website or SaaS. */
+  type: string[];
   /** Used for the filter on the Work page, such as Healthcare. */
   industry: string;
   status: string;
   summary: string;
   cover: string;
   screenshots: string[];
+  beforeAfter: { before: string; after: string }[];
   /** Tall phone screenshot shown beside the featured project. */
   mobileScreenshot: string;
   liveUrl: string;
@@ -43,6 +45,15 @@ export type Project = {
   hasPage: boolean;
   details: Section[];
 };
+
+const words = (text: string) => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+
+/** Every typed word must start a word in the fields, so "web" finds "website" but not "cobweb". */
+export function matchesSearch(query: string, fields: string[]): boolean {
+  // Each field is also tried with its spaces and hyphens removed, so "ecommerce" finds "E-commerce".
+  const have = fields.flatMap((f) => [...words(f), words(f).join("")]);
+  return words(query).every((t) => have.some((w) => w.startsWith(t)));
+}
 
 /** Where a project goes when clicked: its own page, else its live site or demo. */
 export function projectHref(p: Project): string {
