@@ -10,12 +10,13 @@
   "screenshots": [
     "/images/taekwondo/taekwondo-login.png"
   ],
+  "beforeAfter": [],
   "demoUrl": "https://tsuyoi-ko.foreshoreweb.workers.dev/",
   "tags": [
     "sports"
   ],
   "featured": false,
-  "order": 10,
+  "order": 5,
   "hasPage": true,
   "details": []
 }
