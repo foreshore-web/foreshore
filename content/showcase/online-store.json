@@ -1,25 +1,28 @@
 {
   "title": "V.VI.IX",
   "type": [
-    "Website"
+    "Website",
+    "E-commerce"
   ],
   "industry": "Retail",
-  "status": "Demo",
+  "status": "Coming soon",
   "summary": "An online store for a clothing label, with easy size selection, clean product galleries and secure checkout.",
   "cover": "/images/569/569-web.png",
   "screenshots": [
     "/images/569/569-web.png",
     "/images/569/569-web-2.png"
   ],
+  "beforeAfter": [],
   "mobileScreenshot": "/images/569/569-mobile.png",
   "liveUrl": "",
   "demoUrl": "https://569drip.github.io/569/",
   "tags": [
     "E-commerce",
-    "Products"
+    "Products",
+    "Website"
   ],
   "featured": true,
-  "order": 4,
+  "order": 2,
   "hasPage": true,
   "details": []
 }
