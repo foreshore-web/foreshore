@@ -23,8 +23,8 @@
     "Timesheets",
     "Reports"
   ],
-  "featured": false,
-  "order": 1,
+  "featured": true,
+  "order": 4,
   "hasPage": true,
   "details": [
     {
