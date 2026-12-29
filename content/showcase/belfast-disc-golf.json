@@ -29,5 +29,10 @@
   "featured": true,
   "order": 1,
   "hasPage": true,
-  "details": []
+  "details": [
+    {
+      "heading": "A digital experience designed to turn curious visitors into players.",
+      "text": "Belfast Disc Golf is an 18-hole disc golf course set across 40 acres of beautiful woodland in Belfast, Prince Edward Island. The goal of this project was to create more than a traditional business website — it was to build an interactive experience that captures the atmosphere of the course while making it easier for visitors to plan their visit.\n\nThe website brings the course to life with an interactive disc-throwing experience, detailed hole-by-hole information, scorecards, course photography, and seasonal visuals. Visitors can explore passes and memberships, purchase day passes online, learn about the clubhouse and camping, review visitor information, and find everything they need before arriving.\n\nThe result is a modern, immersive digital experience that showcases what makes Belfast Disc Golf special, simplifies the visitor journey, and gives the business a stronger online presence.\n\nKey highlights\n- Interactive disc-throwing experience.\n- Detailed 18-hole course guide and scorecard.\n- Online day-pass purchasing.\n- Membership and pricing information.\n- Clubhouse, camping, and visitor information.\n- Responsive design with seasonal visuals."
+    }
+  ]
 }
