@@ -1,6 +1,9 @@
 {
   "name": "Booking or Online Store",
-  "price": "from $1,499",
+  "price": "from $2,999",
+  "discountedPrice": "from $1,499",
+  "discountNote": "New year offer",
+  "discountEnds": "2027-01-31",
   "description": "Take bookings or sell online, with features shaped around how your business runs.",
   "features": [
     "Online bookings or a product shop",
@@ -29,5 +32,6 @@
       "heading": "Subscriptions",
       "text": "Some services might have monthly/yearly subscriptions. It will be mentioned in the quote, so there are no surprises. If subscription prices change in future, I'll give notice in advance.\n* Subscriptions can be from third-party apps"
     }
-  ]
+  ],
+  "screenshots": []
 }
