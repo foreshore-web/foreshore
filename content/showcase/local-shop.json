@@ -7,10 +7,19 @@
   "industry": "Healthcare",
   "status": "Demo",
   "summary": "A website and booking system for a chiropractic clinic. Patients can book, move or cancel a visit without creating an account, and they get email confirmations and reminders. Staff run everything from a custom admin: a live calendar, website content with restorable version history, opening hours, private patient files and per-person access. A database constraint makes double bookings impossible.",
-  "cover": "/images/screenshot-2026-12-18-205015.png",
-  "screenshots": [],
+  "cover": "/images/chiropractor/hero-web.png",
+  "screenshots": [
+    "/images/chiropractor/admin-panel-mobile.jpg",
+    "/images/chiropractor/admin-panel-web.png",
+    "/images/chiropractor/admin-panel-menu-mobile.jpg",
+    "/images/chiropractor/find-my-booking-web.png",
+    "/images/chiropractor/booking-confirmation-web.png",
+    "/images/chiropractor/booking-web.png",
+    "/images/chiropractor/login-web.png",
+    "/images/chiropractor/login-mobile.jpg"
+  ],
   "beforeAfter": [],
-  "mobileScreenshot": "",
+  "mobileScreenshot": "/images/chiropractor/hero-mobile.jpg",
   "liveUrl": "",
   "demoUrl": "https://chiropractor-ashen.vercel.app/",
   "tags": [
@@ -22,5 +31,14 @@
   "featured": false,
   "order": 6,
   "hasPage": true,
-  "details": []
+  "details": [
+    {
+      "heading": "Problem",
+      "text": "Without a professional, up-to-date website, chiropractic clinics struggle to attract new patients and build trust online. Potential patients may have difficulty finding services, learning about the chiropractor, understanding insurance and payment options, or booking appointments. Outdated information and inconvenient booking processes can lead to missed opportunities and unnecessary phone calls."
+    },
+    {
+      "heading": "Solution",
+      "text": "Developed a modern, patient-friendly website that showcases services, chiropractor credentials, and treatment approaches. Integrated online appointment booking, real-time availability, insurance and payment information, and contact details, making it easier for patients to find the right care, build confidence, and book visits anytime."
+    }
+  ]
 }
