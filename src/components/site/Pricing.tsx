@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getPackages, getPricing } from "@/lib/content";
+import PackagePrice, { DiscountNote } from "./PackagePrice";
 
 function Ticks({ items }: { items: string[] }) {
   if (items.length === 0) return null;
@@ -46,8 +47,11 @@ export default function Pricing() {
                   {p.timeline}
                   {p.mostPopular && <span className="price-popular">{pricing.popularLabel}</span>}
                 </p>
+                <DiscountNote discountedPrice={p.discountedPrice} discountNote={p.discountNote} discountEnds={p.discountEnds} />
               </div>
-              <span className="price">{p.price}</span>
+              <span className="price">
+                <PackagePrice price={p.price} discountedPrice={p.discountedPrice} discountEnds={p.discountEnds} />
+              </span>
             </summary>
             <div className="price-body">
               <p className="muted">{p.description}</p>

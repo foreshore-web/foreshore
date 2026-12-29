@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContactButton from "@/components/site/ContactButton";
 import PageShell from "@/components/site/PageShell";
+import PackagePrice, { DiscountNote } from "@/components/site/PackagePrice";
 import Funding from "@/components/site/Funding";
 import { getPackagePage, getPackages, getPricing, getSite } from "@/lib/content";
 
@@ -31,7 +32,12 @@ export default function PricingPage() {
                   {p.mostPopular && <span className="price-popular">{pricing.popularLabel}</span>}
                 </p>
               </div>
-              <p className="plan-price">{p.price}</p>
+              <div>
+                <p className="plan-price">
+                  <PackagePrice price={p.price} discountedPrice={p.discountedPrice} discountEnds={p.discountEnds} />
+                </p>
+                <DiscountNote discountedPrice={p.discountedPrice} discountNote={p.discountNote} discountEnds={p.discountEnds} />
+              </div>
               <p className="muted">{p.pageIntro || p.description}</p>
               {p.features.length > 0 && (
                 <>

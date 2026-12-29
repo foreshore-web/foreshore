@@ -5,7 +5,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import type { Project, Section } from "./format";
+import { discountEnded, type Project, type Section } from "./format";
 
 export { img, paragraphs, projectHref } from "./format";
 export type { Project, Section } from "./format";
@@ -156,7 +156,13 @@ export type Work = {
 export type Package = {
   slug: string;
   name: string;
+  /** The regular price. */
   price: string;
+  /** Blank when there is no discount, or it had ended when the site was built. */
+  discountedPrice: string;
+  discountNote: string;
+  /** YYYY-MM-DD, the last day of the discount. Blank when it has no end date. */
+  discountEnds: string;
   description: string;
   features: string[];
   timeline: string;
@@ -635,6 +641,9 @@ export function getPackages(): Package[] {
       slug: d.slug,
       name: d.name ?? "",
       price: d.price ?? "",
+      discountedPrice: discountEnded(d.discountEnds ?? "") ? "" : (d.discountedPrice ?? "").trim(),
+      discountNote: d.discountNote ?? "",
+      discountEnds: d.discountEnds ?? "",
       description: d.description ?? "",
       features: d.features ?? [],
       timeline: d.timeline ?? "",

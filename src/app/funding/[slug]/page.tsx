@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ContactButton from "@/components/site/ContactButton";
 import PageShell from "@/components/site/PageShell";
 import { getFunding, getFundingPlaces, getSite, img } from "@/lib/content";
+import { formatDate } from "@/lib/format";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,18 +24,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${getFunding().pageHeading}: ${place.fullName || place.name} | ${getSite().studioName}`,
     description: place.summary,
   };
-}
-
-/* "2026-12-20" as "December 20, 2026". Read as a calendar date so the day never shifts with time zones. */
-function formatDate(value: string) {
-  const [y, m, d] = value.split("-").map(Number);
-  if (!y || !m || !d) return value;
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-CA", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
 }
 
 export default async function FundingPlacePage({ params }: Props) {

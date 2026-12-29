@@ -298,6 +298,12 @@ details.price-card summary { gap: 16px; min-height: 80px; padding: 16px 20px; }
 .price-meta { flex-wrap: wrap; gap: 0 12px; margin-top: 4px; font-size: 0.875rem; display: flex; }
 .price-popular { color: var(--olive); font-weight: 600; }
 .price { white-space: nowrap; font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.price-was { color: var(--ink-soft); font-weight: 400; }
+.price-now { text-decoration: none; }
+.price > .price-was { font-size: 0.9375rem; }
+.price > .price-now { display: block; }
+.price:has(.price-now) { text-align: right; }
+.discount-note { color: var(--green); margin-top: 4px; font-size: 0.875rem; font-weight: 600; }
 .price-body { border-top: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 16px; margin: 0 20px; padding: 16px 0 20px; font-size: 0.9375rem; display: flex; }
 .basic-note { margin-top: 12px; font-size: 0.9375rem; }
 .basic-note a { font-weight: 600; text-underline-offset: 4px; }
@@ -306,7 +312,8 @@ details.price-card summary { gap: 16px; min-height: 80px; padding: 16px 20px; }
 /* Most popular package: dark olive card, same green as the contact band. */
 .price-card.is-popular, .plan.is-popular { color: #fff; background: var(--olive); }
 .is-popular :is(.muted, .tick-list) { color: #ffffffd9; }
-.is-popular .price-popular { color: var(--sand); }
+.is-popular :is(.price-popular, .discount-note) { color: var(--sand); }
+.is-popular .price-was { color: #ffffffd9; }
 .is-popular .price-body { border-top-color: #ffffff33; }
 .price-card.is-popular summary::after { background: #fff; }
 .is-popular a:not(.btn) { color: #fff; }
@@ -369,6 +376,7 @@ details.price-card summary { gap: 16px; min-height: 80px; padding: 16px 20px; }
 .plan { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; flex-direction: column; gap: 16px; padding: 28px 24px; font-size: 0.9375rem; display: flex; }
 .plan h3 { margin: 0; font-size: 1.25rem; }
 .plan-price { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-size: 2.25rem; font-weight: 700; line-height: 1.1; }
+.plan-price .price-was { font-size: 1.25rem; }
 .plan h4 { margin: 8px 0 0; font-size: 0.9375rem; font-weight: 600; }
 .plan .btn { align-self: flex-start; margin-top: auto; }
 .is-popular .btn-accent { color: var(--ink); background: #fff; }

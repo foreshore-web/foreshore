@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ContactButton from "@/components/site/ContactButton";
 import PageShell from "@/components/site/PageShell";
+import PackagePrice, { DiscountNote } from "@/components/site/PackagePrice";
 import Sections from "@/components/site/Sections";
 import Gallery from "@/components/site/Gallery";
 import { getPackagePage, getPackages, getPricing, getSite, paragraphs } from "@/lib/content";
@@ -38,8 +39,10 @@ export default async function PackagePage({ params }: Props) {
           ← {text.backLink}
         </Link>
         <p className="page-meta">
-          {[pkg.price, pkg.timeline, pkg.mostPopular && popularLabel].filter(Boolean).join(" · ")}
+          <PackagePrice price={pkg.price} discountedPrice={pkg.discountedPrice} discountEnds={pkg.discountEnds} />
+          {[pkg.timeline, pkg.mostPopular && popularLabel].filter(Boolean).map((t) => ` · ${t}`)}
         </p>
+        <DiscountNote discountedPrice={pkg.discountedPrice} discountNote={pkg.discountNote} discountEnds={pkg.discountEnds} />
         <h2>{pkg.name}</h2>
         {paragraphs(pkg.pageIntro || pkg.description).map((p) => (
           <p className="page-lead muted" key={p}>
@@ -81,7 +84,9 @@ export default async function PackagePage({ params }: Props) {
         </div>
 
         <div className="page-cta">
-          <h3>{pkg.name}: {pkg.price}</h3>
+          <h3>
+            {pkg.name}: <PackagePrice price={pkg.price} discountedPrice={pkg.discountedPrice} discountEnds={pkg.discountEnds} />
+          </h3>
           <ContactButton className="btn btn-accent" interest={pkg.name}>
             {text.buttonText}
           </ContactButton>

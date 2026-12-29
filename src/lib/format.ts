@@ -60,3 +60,19 @@ export function projectHref(p: Project): string {
   if (p.hasPage) return `/work/${p.slug}`;
   return p.liveUrl || p.demoUrl || "";
 }
+
+/* "2026-12-20" as "December 20, 2026". Read as a calendar date so the day never shifts with time zones. */
+export function formatDate(value: string) {
+  const [y, m, d] = value.split("-").map(Number);
+  if (!y || !m || !d) return value;
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-CA", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+/* A discount runs through its last day, Prince Edward Island time. No date means it never ends by itself. */
+export const discountEnded = (ends: string) =>
+  ends !== "" && ends < new Date().toLocaleDateString("en-CA", { timeZone: "America/Halifax" });

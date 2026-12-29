@@ -373,13 +373,16 @@ content:
         filename: "{name}.json"
         create: { label: Add a package }
         view:
-          fields: [name, price, timeline, mostPopular, order]
+          fields: [name, price, discountedPrice, timeline, mostPopular, order]
           primary: name
           sort: [order, name]
           default: { sort: order, order: asc }
         fields:
           - { name: name, label: Package name, type: string, required: true, description: "Shown in the price list and the contact form. The page address comes from the file name, so it stays the same if you change this later." }
-          - { name: price, label: Price, type: string, required: true, description: "Include the dollar sign, such as $499 or from $1,499." }
+          - { name: price, label: Regular price, type: string, required: true, description: "Include the dollar sign, such as $499 or from $1,499." }
+          - { name: discountedPrice, label: Discounted price, type: string, description: "Include the dollar sign, such as $399. The regular price is shown crossed out beside it. Leave blank for no discount." }
+          - { name: discountNote, label: What the discount is for, type: string, description: "For example: New Year offer. Only shown with a discounted price. Leave blank to hide it." }
+          - { name: discountEnds, label: Discount ends on, type: date, description: "The last day of the discount, shown on the site. The regular price comes back by itself the next day. Leave blank for no end date." }
           - { name: description, label: Short description, type: text, required: true, description: "One sentence, shown when someone opens the package card." }
           - { name: features, label: What's included, type: string, list: true, description: "Short points, each shown with a tick." }
           - { name: timeline, label: How long it takes, type: string, description: "For example: 2–4 weeks. Leave blank to hide it." }
