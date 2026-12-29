@@ -1,0 +1,31 @@
+{
+  "title": "United Church",
+  "type": [
+    "Website",
+    "Concept"
+  ],
+  "industry": "Non-profit",
+  "status": "Demo",
+  "summary": "A modern church website designed for local congregations and religious organizations to connect with their communities, share worship schedules, promote events, and provide information about church services and activities.",
+  "cover": "/images/church/hero-web.png",
+  "screenshots": [
+    "/images/church/events-web.png",
+    "/images/church/proverb-web.png"
+  ],
+  "mobileScreenshot": "/images/hero-mobile.png",
+  "demoUrl": "https://foreshore-web.github.io/church/",
+  "tags": [
+    "Website",
+    "Non-profit",
+    "Community Organization"
+  ],
+  "featured": false,
+  "order": 7,
+  "hasPage": true,
+  "details": [
+    {
+      "heading": "Problem it solves",
+      "text": "Churches without a professional or updated website can struggle to reach newcomers, communicate upcoming events, and make essential information accessible. This website provides a central place where visitors can explore services, discover community activities, learn about baptisms, weddings and funerals, and find everything they need before visiting."
+    }
+  ]
+}
