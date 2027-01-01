@@ -1,9 +1,9 @@
 {
   "name": "Booking or Online Store",
   "price": "from $2,999",
-  "discountedPrice": "from $1,499",
-  "discountNote": "New year offer",
-  "discountEnds": "2027-01-31",
+  "discountedPrice": "",
+  "discountNote": "",
+  "discountEnds": "",
   "description": "Take bookings or sell online, with features shaped around how your business runs.",
   "features": [
     "Online bookings or a product shop",
