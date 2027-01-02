@@ -1,5 +1,5 @@
 import EnquiryForm from "./EnquiryForm";
-import { getContact, getPackages, getServices, getSite, getSiteUrl } from "@/lib/content";
+import { getContact, getPackages, getSite, getSiteUrl } from "@/lib/content";
 
 /*
  * The enquiry form, kept short: only name and email are required. Used on the
@@ -10,7 +10,6 @@ export default function ContactForm({ id }: { id: string }) {
   const contact = getContact();
   const site = getSite();
   const packages = getPackages();
-  const services = getServices().groups.flatMap((g) => g.items);
   const key = contact.formAccessKey.trim();
 
   return (
@@ -51,15 +50,6 @@ export default function ContactForm({ id }: { id: string }) {
               </option>
             ))}
           </optgroup>
-          {services.length > 0 && (
-            <optgroup label={contact.servicesLabel}>
-              {services.map((s) => (
-                <option key={s.name} value={s.name}>
-                  {s.name}
-                </option>
-              ))}
-            </optgroup>
-          )}
           <option value={contact.notSureOption}>{contact.notSureOption}</option>
         </select>
       </label>

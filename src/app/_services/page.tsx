@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   description: paragraphs(getServices().intro)[0],
 };
 
+/* Hidden for now: the underscore in the folder name keeps this page off the site. Rename it to "services" to bring it back. */
+
 /* Same split as the pricing section: intro on the left, the services on the right. */
 export default function ServicesPage() {
   const s = getServices();

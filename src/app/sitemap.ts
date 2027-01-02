@@ -8,7 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     "/",
     "/work",
-    "/services",
     "/pricing",
     "/funding",
     ...getFundingPlaces().map((p) => `/funding/${p.slug}`),

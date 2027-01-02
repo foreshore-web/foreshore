@@ -196,7 +196,7 @@ content:
           - { name: packagePlaceholder, label: Package list starting text, type: string, required: true, description: "Shown before someone picks a package." }
           - { name: notSureOption, label: Not sure choice, type: string, required: true, description: "The last choice in the package list." }
           - { name: packagesLabel, label: Packages label, type: string, required: true, description: "Heading over the packages in the list." }
-          - { name: servicesLabel, label: Services label, type: string, required: true, description: "Heading over the services in the list. The services come from the Services page." }
+          - { name: servicesLabel, label: Services label, type: string, required: true, description: "Not shown while services are coming soon. Heading over the services in the contact form list." }
           - { name: dialogHeading, label: Pop-up heading, type: string, required: true, description: "On other pages the form opens as a pop-up. This is its title." }
           - { name: dialogIntro, label: Pop-up text, type: string, description: "One line under the pop-up title." }
           - { name: closeLabel, label: Close button name, type: string, description: "Read out by screen readers for the pop-up's close button." }
@@ -235,7 +235,7 @@ content:
           - { name: text, label: Text, type: text, description: "Leave an empty line to start a new paragraph." }
           - { name: homeButton, label: Home button text, type: string, required: true, description: "The green button. It goes to the home page." }
           - { name: secondButton, label: Second button text, type: string, description: "Optional outlined button. Leave blank to hide it." }
-          - { name: secondLink, label: Second button link, type: string, description: "A page on this site, such as /services." }
+          - { name: secondLink, label: Second button link, type: string, description: "A page on this site, such as /pricing." }
 
   # ---------------------------------------------------------------- Pricing
   - name: pricing
@@ -334,13 +334,13 @@ content:
     format: json
     operations: { delete: false }
     fields:
-      - { name: heading, label: Heading, type: string, required: true, description: "The title at the top of the Services page." }
+      - { name: heading, label: Heading, type: string, required: true, description: "The Services page is hidden while services are coming soon. Only the home page heading, home page text, group headings and service names show. This is the title at the top of that page." }
       - { name: intro, label: Intro text, type: text, required: true, description: "Leave an empty line to start a new paragraph. The first paragraph is also used for Google." }
       - { name: buttonText, label: Button text, type: string, required: true, description: "The green button. It goes to the contact form." }
       - { name: examplesHeading, label: Examples heading, type: string, required: true, description: "Shown above the examples under each service." }
       - { name: homeHeading, label: Home page heading, type: string, required: true, description: "The title of the services section on the home page." }
       - { name: homeIntro, label: Home page text, type: text, required: true, description: "One or two sentences under that title." }
-      - { name: homeLink, label: Home page link text, type: string, required: true, description: "The link to the Services page." }
+      - { name: homeLink, label: Home page link text, type: string, required: true, description: "Not shown while services are coming soon. The link to the Services page." }
       - { name: askLink, label: Ask link text, type: string, description: "The link under each service that opens the contact form with it chosen." }
       - { name: note, label: Small note, type: text, description: "Small text at the bottom of the page. Leave blank to hide it." }
       - name: groups
