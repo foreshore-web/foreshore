@@ -212,6 +212,21 @@ content:
           - { name: formAccessKey, label: Web3Forms key, type: string, required: true, description: "Connects the form to your inbox. Don't change this unless you get a new key from web3forms.com. Without it, the form can't send." }
           - { name: emailSubject, label: Email subject, type: string, required: true, description: "The subject line of the emails you receive from the form." }
 
+      - name: booking
+        label: Book a call page
+        type: file
+        path: content/booking.json
+        format: json
+        operations: { delete: false }
+        fields:
+          - { name: heading, label: Heading, type: string, required: true, description: "The title of the booking page." }
+          - { name: intro, label: Intro text, type: text, required: true, description: "The text above the calendar. Also used for Google." }
+          - { name: calLink, label: Cal.com link, type: string, description: "The part after cal.com/, such as ankitluthra/30min. Leave blank to hide the calendar and the links to it." }
+          - { name: fallbackText, label: Backup text, type: string, description: "Shown under the calendar, before the backup link." }
+          - { name: fallbackLink, label: Backup link text, type: string, required: true, description: "Opens the calendar on Cal.com if it doesn't load here." }
+          - { name: promptText, label: Text beside the contact form, type: string, description: "Shown before the link to the booking page." }
+          - { name: promptLink, label: Link beside the contact form, type: string, required: true, description: "The words that link to the booking page." }
+
       - name: thank_you
         label: Thank-you page
         type: file

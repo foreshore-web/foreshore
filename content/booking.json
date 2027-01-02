@@ -1,0 +1,9 @@
+{
+  "heading": "Book a free call",
+  "intro": "Pick a time for a free 30-minute call. We'll talk about your business and what you need from a website. No pressure, and no preparation needed.",
+  "calLink": "ankitluthra/30min",
+  "fallbackText": "Calendar not showing?",
+  "fallbackLink": "Open it on Cal.com",
+  "promptText": "Prefer to talk?",
+  "promptLink": "Book a free 30-minute call"
+}

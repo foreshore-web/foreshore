@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/work",
     "/pricing",
     "/funding",
+    "/book",
     ...getFundingPlaces().map((p) => `/funding/${p.slug}`),
     ...getProjects().filter((p) => p.hasPage).map((p) => `/work/${p.slug}`),
     ...getPackages().map((p) => `/packages/${p.slug}`),
