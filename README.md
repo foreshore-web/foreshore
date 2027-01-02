@@ -1,22 +1,26 @@
-# Foreshore Studio
+# Ankit Luthra — Web Developer
 
 **Websites for small businesses. Designed with care, built to work.**
 
-[Visit Foreshore Studio](https://foreshore-ruby.vercel.app/)
+[Visit my portfolio](https://ankitluthra.dev/)
 
 ## About
 
-Foreshore Studio is an independent web design studio based in Charlottetown, Prince Edward Island, Canada.
+## Hi, I'm Ankit
 
-Founded by Ankit, Foreshore Studio helps small businesses establish and grow their online presence through clean, modern, fast-loading and mobile-friendly websites and custom web applications.
+I'm a web designer and developer based in Charlottetown, Prince Edward Island. I help small businesses get online with websites that are simple to use, quick to load and easy to find.
 
-The goal is simple: make professional web design accessible to small businesses without unnecessary complexity, hidden costs or confusing processes.
+I enjoy building things for the web, solving problems and finding practical ways technology can make running a business easier.
 
-Every project is handled personally, from the first conversation to design, development and launch.
+Alongside my full-time job, I'm building my independent freelance practice, taking on projects and growing it one client at a time. This means you'll work directly with me throughout the process, from our first conversation and initial design to development, testing and launch.
+
+I believe a good website doesn't need to be complicated or expensive. It needs to represent your business well, work smoothly and make it easy for customers to reach you.
+
+Whether you're starting from scratch or looking to improve an existing website, I'd be happy to help.
 
 ## Services
 
-Foreshore Studio offers a range of website design and development services to suit different business needs.
+I offers a range of website design and development services to suit different business needs.
 
 ### Website Design & Development
 
@@ -47,9 +51,9 @@ All prices are in Canadian dollars (CAD). Applicable taxes are extra.
 
 | Package | Description | Starting Price |
 |---|---|---:|
-| One-Page Website | Complete single-page website | $499 |
-| Business Website | 4–5 page professional website | $999 |
-| Booking or Online Store | Custom booking or e-commerce website | $1,499+ |
+| One-Page Website | Complete single-page website | $999 |
+| Business Website | 4–5 page professional website | $1,999 |
+| Booking or Online Store | Custom booking or e-commerce website | $2,999+ |
 
 ### Optional Care Plans
 
@@ -62,7 +66,7 @@ Monthly billing is also available at $59 for Care Basic and $119 for Care Plus.
 
 A 50% deposit is required to begin a project, with the remaining balance due when the website goes live.
 
-## Our Process
+## Process
 
 Every project follows a straightforward five-step process.
 
@@ -74,9 +78,9 @@ Every project follows a straightforward five-step process.
 
 Clients are kept informed throughout the process, with clear expectations and timelines.
 
-## Why Foreshore Studio?
+## Why me?
 
-- **Personal Service:** Work directly with Ankit throughout the entire project.
+- **Personal Service:** Work directly with me throughout the entire project.
 - **Transparent Pricing:** Clear, upfront pricing with no unexpected surprises.
 - **Mobile-Friendly:** Websites designed to work smoothly across devices.
 - **Custom Solutions:** No one-size-fits-all approach. Each project is shaped around the business.
@@ -86,7 +90,7 @@ Clients are kept informed throughout the process, with clear expectations and ti
 
 ## Technology & Development Philosophy
 
-Foreshore Studio uses modern web technologies and development tools to create practical, reliable digital solutions.
+I uses modern web technologies and development tools to create practical, reliable digital solutions.
 
 AI tools may be used to assist with copywriting, brainstorming and improving workflow efficiency. However, the design and development of each website are personally handled by Ankit, with client input throughout the process.
 
@@ -99,8 +103,7 @@ The focus is on building websites that are:
 - Designed around real business needs.
 
 ## Location & Service Area
-
-**Foreshore Studio**  
+ 
 Charlottetown, Prince Edward Island  
 Canada
 
@@ -112,10 +115,10 @@ Interested in building a website or improving your existing online presence?
 
 Visit the website to explore services, view recent projects or submit a project enquiry.
 
-**Website:** https://foreshore-ruby.vercel.app/
+**Website:** https://ankitluthra.dev/
 
 **Contact:** Use the enquiry form on the website.
 
 ---
 
-*Foreshore Studio – Helping small businesses make a strong first impression online.*
+*Ankit Luthra – Helping small businesses make a strong first impression online.*
