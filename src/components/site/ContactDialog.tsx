@@ -1,3 +1,4 @@
+import BookingPrompt from "./BookingPrompt";
 import ContactForm from "./ContactForm";
 import { getContact } from "@/lib/content";
 
@@ -18,6 +19,7 @@ export default function ContactDialog() {
         <div>
           <h2 id="contact-dialog-heading">{contact.dialogHeading}</h2>
           <p className="muted">{contact.dialogIntro}</p>
+          <BookingPrompt className="muted" />
         </div>
         <form method="dialog">
           <button className="contact-dialog-close" aria-label={contact.closeLabel}>

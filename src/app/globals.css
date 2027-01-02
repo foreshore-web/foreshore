@@ -528,6 +528,8 @@ details.price-card summary { gap: 16px; min-height: 80px; padding: 16px 20px; }
 .page-lead { font-size: 1.125rem; }
 .page-back { align-self: flex-start; }
 .page-meta { color: var(--ink-soft); margin-top: 16px; font-size: 0.9375rem; font-weight: 500; }
+/* Room is kept for the calendar so the page does not jump when it loads. */
+.booking-calendar { min-height: 560px; margin-top: 16px; }
 .page-actions { flex-wrap: wrap; gap: 12px; margin-top: 8px; display: flex; }
 .page-cover { margin: 24px 0 8px; }
 .page-cover img { border-radius: 16px; width: 100%; box-shadow: 0 0 0 1px var(--line); }

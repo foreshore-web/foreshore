@@ -240,6 +240,17 @@ export type Contact = {
   emailSubject: string;
 };
 
+/** `calLink` is the part after cal.com/. Blank hides the calendar and every link to it. */
+export type Booking = {
+  heading: string;
+  intro: string;
+  calLink: string;
+  fallbackText: string;
+  fallbackLink: string;
+  promptText: string;
+  promptLink: string;
+};
+
 export type ThankYou = { heading: string; text: string; workButton: string; homeButton: string };
 
 export type Legal = {
@@ -456,6 +467,12 @@ export const getContact = (): Contact => {
   const d = withDefaults(CONTACT_DEFAULTS, read<Contact>("contact.json"));
   return d;
 };
+
+export const getBooking = (): Booking =>
+  withDefaults<Booking>(
+    { heading: "", intro: "", calLink: "", fallbackText: "", fallbackLink: "", promptText: "", promptLink: "" },
+    read<Booking>("booking.json"),
+  );
 
 export const getThankYou = (): ThankYou =>
   withDefaults<ThankYou>(
